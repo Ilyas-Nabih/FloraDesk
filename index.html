@@ -1,17 +1,262 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FloraDesk</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <script src="js/script.js" defer></script>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>FloraDesk</title>
+
+	<script src="js/script.js" defer></script>
+	<script src="https://cdn.tailwindcss.com"></script>
+
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
 </head>
-<body>
-    <header>
-        <span>FloraDesk</span>
-    </header>
+
+<body class="bg-flora-bg font-sans text-flora-ink">
+	<!-- Barre de navigation -->
+	<header class="border-b border-flora-line bg-white px-4 py-3 md:flex md:items-center md:justify-between md:px-6 lg:px-8">
+		<div class="flex gap-2">
+			<img src="assets/photos/logo-icon.svg" alt="logo-icon" class="h-12 mb-3">
+			<h1 class="mb-3 mt-2 text-xl font-bold text-[#2F6B3F] md:mb-0">FloraDesk</h1>
+		</div>
+		<label for="city" class="sr-only">Ville de la pépinière</label>
+		<select id="city"
+			class="h-11 w-full rounded-lg border border-slate-500 bg-white px-3 text-base md:w-56">
+			<option selected>Tanger</option>
+			<option>Rabat</option>
+			<option>Youssoufia</option>
+			<option>Nador</option>
+			<option>Safi</option>
+			<option>Casablanca</option>
+			<option>Agadir</option>
+			<option>Marrakech</option>
+			<option>Meknès</option>
+			<option>Berkane</option>
+		</select>
+	</header>
+
+	<main class="mx-auto grid max-w-md gap-3 p-4 md:max-w-3xl md:gap-4 md:p-6 lg:max-w-7xl lg:grid-cols-4 lg:p-8">
 
 
+		<div class="max-w-md rounded-2xl bg-[#244E2B] p-6 text-white font-sans shadow-sm md:max-w-none lg:col-span-2 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:flex lg:flex-col lg:justify-center">
+
+			<p class="text-sm font-normal text-[#C2D8C6]">
+				Pépinière · Tanger
+			</p>
+
+			<div class="my-3 text-5xl font-bold tracking-tight text-white">
+				19 °C
+			</div>
+
+			<p class="text-sm font-normal text-[#C2D8C6]">
+				Ciel dégagé · Vent 14 km/h · Humidité 62 %
+			</p>
+
+			<p class="mt-2 text-sm font-semibold text-white">
+				Arrosage conseillé : demain matin
+			</p>
+
+		</div>
+
+		<!-- KPIs -->
+		<section aria-label="Indicateurs du stock" class="grid grid-cols-2 gap-3 md:gap-4 lg:contents">
+			<article class="rounded-xl border border-flora-line bg-white p-4">
+				<h3 class="text-sm text-flora-muted">Références</h3>
+				<p class="text-3xl font-bold">5</p>
+			</article>
+
+			<article class="rounded-xl border border-flora-line bg-white p-4">
+				<h3 class="text-sm text-flora-muted">Quantité totale</h3>
+				<p class="text-3xl font-bold">237</p>
+			</article>
+
+			<article class="rounded-xl border border-flora-line bg-white p-4 lg:col-start-2 lg:row-start-2">
+				<h3 class="text-sm text-flora-muted">Valeur du stock</h3>
+				<p class="text-3xl font-bold">2552,20 MAD</p>
+			</article>
+
+			<!-- Stock critique -->
+			<article class="rounded-xl border border-flora-warn bg-white p-4 lg:col-start-1 lg:row-start-2">
+				<h3 class="text-sm text-flora-muted">Stock critique</h3>
+				<p class="text-3xl font-bold text-flora-warnInk">2</p>
+			</article>
+		</section>
+		<section class="lg:col-span-4">
+			<article>
+				<form id="plant-form" novalidate aria-labelledby="form-title"
+					class="grid gap-4 rounded-xl border border-flora-line bg-white p-5 md:grid-cols-2 lg:grid-cols-4">
+					<div class="md:col-span-2 lg:col-span-4">
+						<h2 id="form-title" class="text-xl font-bold">Ajouter une plante</h2>
+						<p class="mt-2 text-sm text-flora-muted">Champs * obligatoires.</p>
+					</div>
+
+					<!-- Nom -->
+					<div>
+						<label for="name" class="mb-1 block font-semibold">Nom *</label>
+						<input id="name" name="name" type="text" placeholder="Ex. Hortensia bleu"
+							aria-describedby="name-hint name-error"
+							class="h-11 w-full rounded-lg border border-slate-500 bg-white px-3 text-base " />
+						<p id="name-hint" class="mt-1 text-sm text-flora-muted">2 à 50 lettres.</p>
+						<p id="name-error" class="mt-1 hidden text-sm font-semibold text-flora-error"></p>
+					</div>
+
+					<!-- Catégorie -->
+					<div>
+						<label for="category" class="mb-1 block font-semibold">Catégorie *</label>
+						<select id="category" name="category"
+							class="h-11 w-full rounded-lg border border-slate-500 bg-white px-3 text-base ">
+							<option selected>Ornementale</option>
+							<option>Aromatique</option>
+							<option>Fruitière</option>
+						</select>
+					</div>
+
+					<!-- Quantité et prix -->
+					<div class="grid grid-cols-2 gap-3 md:col-span-2">
+						<div>
+							<label for="quantity" class="mb-1 block font-semibold">Quantité *</label>
+							<input id="quantity" name="quantity" type="text" inputmode="numeric" placeholder="Ex. 6"
+								aria-describedby="quantity-hint quantity-error"
+								class="h-11 w-full rounded-lg border border-slate-500 bg-white px-3 text-base " />
+							<p id="quantity-hint" class="mt-1 text-sm text-flora-muted">Entier ≥ 0</p>
+							<p id="quantity-error" class="mt-1 hidden text-sm font-semibold text-flora-error"></p>
+						</div>
+
+						<div>
+							<label for="price" class="mb-1 block font-semibold">Prix (MAD) *</label>
+							<input id="price" name="price" type="text" inputmode="decimal" placeholder="Ex. 12,90"
+								aria-describedby="price-hint price-error"
+								class="h-11 w-full rounded-lg border border-slate-500 bg-white px-3 text-base " />
+							<p id="price-hint" class="mt-1 text-sm text-flora-muted">Nombre positif</p>
+							<p id="price-error" class="mt-1 hidden text-sm font-semibold text-flora-error"></p>
+						</div>
+					</div>
+
+					<!-- Alerte stock critique -->
+					<p id="critical-alert" role="status"
+						class="hidden rounded-lg border border-flora-warn bg-orange-100 px-3 py-2 text-sm font-semibold text-flora-warn-ink md:col-span-2 lg:col-span-4">
+						Stock critique : signalé dans l'inventaire.
+					</p>
+
+					<!-- Actions -->
+					<div class="flex justify-end gap-3 md:col-span-2 lg:col-span-4">
+						<button type="button"
+							class="h-11 rounded-lg border border-slate-500 bg-white px-5 font-semibold ">
+							Annuler
+						</button>
+						<button type="submit"
+							class="h-11 rounded-lg bg-[#306B3F] px-5 font-semibold text-white hover:bg-[#1F4D2E] ">
+							Enregistrer
+						</button>
+					</div>
+				</form>
+			</article>
+		</section>
+
+		<section aria-label="Recherche, filtre et tri" class="flex flex-col gap-3 md:flex-row lg:col-span-4">
+			<div class="md:flex-1">
+				<label for="search" class="sr-only">Rechercher une plante</label>
+				<input id="search" type="search" placeholder="Rechercher une plante…"
+					class="h-11 w-full rounded-lg border border-slate-500 bg-white px-3 text-base " />
+			</div>
+
+			<div>
+				<label for="category-filter" class="sr-only">Filtrer par catégorie</label>
+				<select id="category-filter"
+					class="h-11 w-full rounded-lg border border-slate-500 bg-white px-3 text-base ">
+					<option value="">Toutes catégories</option>
+					<option>Plante d'intérieur</option>
+					<option>Aromatique</option>
+					<option>Arbre fruitier</option>
+					<option>Succulente</option>
+				</select>
+			</div>
+
+			<div>
+				<label for="sort" class="sr-only">Trier les plantes</label>
+				<select id="sort"
+					class="h-11 w-full rounded-lg border border-slate-500 bg-white px-3 text-base ">
+					<option value="name-asc">Trier : nom A→Z</option>
+					<option value="name-desc">Trier : nom Z→A</option>
+					<option value="price-asc">Trier : prix croissant</option>
+					<option value="price-desc">Trier : prix décroissant</option>
+					<option value="quantity-asc">Trier : quantité croissante</option>
+					<option value="quantity-desc">Trier : quantité décroissante</option>
+				</select>
+			</div>
+		</section>
+		<section aria-label="Inventaire des plantes"
+			class="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 lg:col-span-4 lg:grid-cols-[repeat(auto-fill,minmax(240px,1fr))]">
+
+			<!-- Carte : en stock -->
+			<article data-id="p-001" class="flex flex-col gap-3 rounded-xl border border-[#DDE3D6] bg-white p-4">
+				<!-- <div aria-hidden="true"
+					class="flex h-[72px] items-center justify-center rounded-lg bg-[#E3F1E6] text-3xl font-bold text-[#2F6B3F]">
+					A
+				</div> -->
+
+				<div class="flex items-center justify-between gap-2">
+					<h2 class="text-lg font-bold">Lavande</h2>
+					<span class="rounded-full bg-[#E3F1E6] px-2.5 py-0.5 text-xs font-semibold text-[#1F5A31]">
+						En stock
+					</span>
+				</div>
+
+				<p class="text-sm text-[#4A5B4E]">Aromatique</p>
+
+				<div class="flex items-center justify-between gap-2 text-sm">
+					<span><b>120</b> unités</span>
+					<span>4,50 MAD / u <b> 540,00 MAD</b></span>
+				</div>
+
+				<div class="flex items-center justify-between border-t border-[#DDE3D6] pt-1">
+					<button type="button" data-action="edit"
+						class="h-11 px-2 text-sm font-semibold text-[#2F6B3F] underline ">
+						Modifier
+					</button>
+					<button type="button" data-action="delete"
+						class="h-11 px-2 text-sm font-semibold text-[#9B1C1C] underline ">
+						Supprimer
+					</button>
+				</div>
+			</article>
+
+			<!-- Carte : stock critique (quantité ≤ 5) -->
+			<article data-id="p-004" class="flex flex-col gap-3 rounded-xl border p-4">
+				<!-- <div aria-hidden="true"
+					class="flex h-[72px] items-center justify-center rounded-lg bg-orange-100 text-3xl font-bold text-[#8A3B04]">
+					B
+				</div> -->
+
+				<div class="flex items-center justify-between gap-2">
+					<h2 class="text-lg font-bold">Basilic</h2>
+					<span
+						class="rounded-full border border-[#B45309] bg-orange-100 px-2.5 py-0.5 text-xs font-semibold text-[#8A3B04]">
+						Stock critique
+					</span>
+				</div>
+
+				<p class="text-sm text-[#4A5B4E]">Aromatique</p>
+
+				<div class="flex items-center justify-between gap-2 text-sm">
+					<span><b>4</b> unités</span>
+					<span>2,50 MAD / u <b>10,00 MAD</b></span>
+				</div>
+
+				<div class="flex items-center justify-between border-t border-[#DDE3D6] pt-1">
+					<button type="button" data-action="edit"
+						class="h-11 px-2 text-sm font-semibold text-[#2F6B3F] underline ">
+						Modifier
+					</button>
+					<button type="button" data-action="delete"
+						class="h-11 px-2 text-sm font-semibold text-[#9B1C1C] underline ">
+						Supprimer
+					</button>
+				</div>
+			</article>
+
+		</section>
+	</main>
 </body>
+
 </html>

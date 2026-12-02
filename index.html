@@ -63,25 +63,26 @@
 		<section class="grid grid-cols-2 gap-3 md:gap-4 lg:contents">
 			<article class="rounded-xl border bg-white p-4">
 				<h3 class="text-sm">Références</h3>
-				<p id="ref-article" class="text-3xl font-bold"></p>
+				<p id="ref-article" class="text-2xl font-bold"></p>
 			</article>
 
 			<article class="rounded-xl border bg-white p-4">
 				<h3 class="text-sm">Quantité totale</h3>
-				<p id="quant-article" class="text-3xl font-bold"></p>
+				<p id="quant-article" class="text-2xl font-bold"></p>
 			</article>
 
 			<article class="rounded-xl border bg-white p-4 lg:col-start-2 lg:row-start-2">
 				<h3 class="text-sm ">Valeur du stock</h3>
-				<p class="text-3xl font-bold">2552,20 MAD</p>
+				<p id="prix-tot-article" class="text-2xl font-bold"></p>
 			</article>
 
 			<!-- Stock critique -->
-			<article class="rounded-xl border bg-white p-4 lg:col-start-1 lg:row-start-2">
+			<article class="rounded-xl border border-[#B45309] bg-red-100 p-4 lg:col-start-1 lg:row-start-2">
 				<h3 class="text-sm">Stock critique</h3>
-				<p class="text-3xl font-bold">2</p>
+				<p id="sto-crit-article" class="text-2xl font-bold"></p>
 			</article>
 		</section>
+		
 		<section class="lg:col-span-4">
 			<article>
 				<form id="plant-form" class="grid gap-4 rounded-xl border bg-white p-5 md:grid-cols-2 lg:grid-cols-4">
@@ -145,13 +146,13 @@
 
 					<!-- Actions -->
 					<div class="flex justify-end gap-3 md:col-span-2 lg:col-span-4">
-						<button type="button"
+						<!-- <button type="button"
 							class="h-11 rounded-lg border border-slate-500 bg-white px-5 font-semibold ">
 							Annuler
-						</button>
+						</button> -->
 						<button type="submit"
 							class="h-11 rounded-lg bg-[#306B3F] px-5 font-semibold text-white hover:bg-[#1F4D2E] ">
-							Enregistrer
+							Ajouter
 						</button>
 					</div>
 

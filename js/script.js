@@ -3,18 +3,29 @@ let plants = [];
 
 
 
-// function KPI(list){
-//   let reference = 0;
-//   let prixTotal = 0;
-//   let quantiteTotal = 0;
-//   const p = document.getElementById("ref-article")
-//   reference = list.filter((plant) => (plant.quantity !== 0) )
-//   p.textContent = reference.length
+function KPI(list){
+  let reference = 0;
+  let prixTotal = 0;
+  let quantiteTotal = 0;
+  let stockCritique = 0;
+  const p = document.getElementById("ref-article")
+  reference = list.filter((plant) => (plant.quantity !== 0) )
+  p.textContent = reference.length + " Référence"
 
-//   const p2 = document.getElementById("quant-article")
-//   quantiteTotal = 
+  const p2 = document.getElementById("quant-article")
+  
+  quantiteTotal = list.reduce((sum, plant) => sum + plant.quantity, 0);
+  console.log(quantiteTotal)
+  p2.textContent = quantiteTotal + " Unité"
+  
+  const p3 = document.getElementById("prix-tot-article");
+  prixTotal = list.reduce((sum, plant) => sum + plant.quantity * plant.price, 0);
+  p3.textContent = prixTotal + " MAD"
 
-// }
+  const p4 = document.getElementById("sto-crit-article");
+  stockCritique = list.filter((plant) => plant.quantity <= 5).length;
+  p4.textContent = stockCritique + " Plante"
+}
 
 
 function afficherCarte() {
@@ -42,11 +53,11 @@ function afficherCarte() {
     div1.appendChild(h2)
 
     const span1 = document.createElement("span")
-    span1.classList.add("shrink-0", "rounded-full", "bg-[#E3F1E6]", "px-2.5", "py-0.5", "text-xs", "font-semibold", "text-[#1F5A31]", "mt-1")
+    span1.classList.add("shrink-0", "rounded-full", "bg-[#E3F1E6]","border","border-[#9fcfa9]", "px-2.5", "py-0.5", "text-xs", "font-semibold", "text-[#1F5A31]", "mt-1")
     span1.textContent = "En stock"
     
     if (plant.quantity <= 5) {
-      span1.classList.add("rounded-full", "border", "border-[#B45309]", "bg-orange-100", "px-2.5", "py-0.5", "text-xs", "font-semibold", "text-[#8A3B04]")
+      span1.className = "rounded-full border border-[#B45309] bg-red-100 px-2.5 py-0.5 text-xs font-semibold text-[#8A3B04]"
       span1.textContent = "Stock critique"
     }
     div1.appendChild(span1)
@@ -73,9 +84,26 @@ function afficherCarte() {
     span3.append(b2)
     div2.appendChild(span3)
   })
-  // KPI(plants)
+  KPI(plants)
 }
 
+// function ajouterPlante(event) {
+//   event.preventDefault();
+//   const nom = document.getElementById("name").value;
+//   const genre = document.getElementById("category").value;
+//   const quantite = document.getElementById("quantity").value;
+//   const URL = document.getElementById("image")
+  
+//   const nouvPlante = {
+//     "id": "plt-" + (plants.length + 1),
+//     "name": nom,
+//     "category": genre,
+//     "quantity": quantite,
+//     "image": `${URL}`,
+//   };
+  
+
+// }
 
 async function fetchPlants() {
   try {

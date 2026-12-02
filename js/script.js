@@ -1,5 +1,5 @@
 let plants = [];
-
+const formulaire = document.getElementById("plant-form")
 
 
 
@@ -20,7 +20,7 @@ function KPI(list){
   
   const p3 = document.getElementById("prix-tot-article");
   prixTotal = list.reduce((sum, plant) => sum + plant.quantity * plant.price, 0);
-  p3.textContent = prixTotal + " MAD"
+  p3.textContent = prixTotal.toFixed(2) + " DH"
 
   const p4 = document.getElementById("sto-crit-article");
   stockCritique = list.filter((plant) => plant.quantity <= 5).length;
@@ -80,30 +80,37 @@ function afficherCarte() {
     const span3 = document.createElement("span")
     span3.textContent = `${plant.price} DH / unité`
     const b2 = document.createElement("b")
-    b2.textContent = `  ${plant.price * plant.quantity} MAD`
+    let totalPrix = plant.price * plant.quantity;
+    b2.textContent = `  ${totalPrix.toFixed(2)} DH`
     span3.append(b2)
     div2.appendChild(span3)
   })
   KPI(plants)
 }
 
-// function ajouterPlante(event) {
-//   event.preventDefault();
-//   const nom = document.getElementById("name").value;
-//   const genre = document.getElementById("category").value;
-//   const quantite = document.getElementById("quantity").value;
-//   const URL = document.getElementById("image")
-  
-//   const nouvPlante = {
-//     "id": "plt-" + (plants.length + 1),
-//     "name": nom,
-//     "category": genre,
-//     "quantity": quantite,
-//     "image": `${URL}`,
-//   };
-  
+formulaire.addEventListener("submit", ajouterPlante);
 
-// }
+function ajouterPlante(event) {
+  event.preventDefault();
+  const nom = document.getElementById("name").value.trim();
+  const genre = document.getElementById("category").value;
+  const prix = document.getElementById("price").value.trim().replace(",", ".");
+  const quantite = document.getElementById("quantity").value.trim();
+  const image = document.getElementById("image").value.trim();
+  
+  const nouvPlante = {
+    "id": "plt-" + (plants.length + 1),
+    "name": nom,
+    "category": genre,
+    "quantity": Number(quantite),
+    "price": Number(prix),
+    "image": `${image}`,
+  };
+  plants.push(nouvPlante);
+  console.log(nouvPlante)
+  afficherCarte(plants);
+  formulaire.reset();
+}
 
 async function fetchPlants() {
   try {

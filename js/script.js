@@ -101,6 +101,14 @@ function afficherCarte(list) {
     const supprimerBtn = document.createElement("button")
     supprimerBtn.className = "h-11 px-2 text-sm font-semibold text-[#9B1C1C] border border-[#9B1C1C] rounded-full px-6 hover:bg-[#9B1C1C] hover:text-white mt-2"
     supprimerBtn.textContent = "Supprimer"
+    supprimerBtn.addEventListener("click", () => {
+      
+      
+      
+      supprimerPlante(plant.id)
+    
+    })
+
     div3.appendChild(supprimerBtn)
   })
   
@@ -190,8 +198,10 @@ function ajouterPlante(event) {
   formulaire.reset();
 }
 
-function supprimerPlante() {
-  
+function supprimerPlante(id) {
+  plants = plants.filter((p) => p.id !== id);
+  afficherCarte(plants);
+  KPI(plants);
 }
 
 function rechercherPlante (){
@@ -201,6 +211,41 @@ function rechercherPlante (){
     const planteChercher = plants.filter((plant)=> plant.name.toLowerCase().includes(input));
     afficherCarte(planteChercher)
   })
+}
+
+function filtrerParCategorie(plantes) {
+  const filtreInput = document.getElementById("category-filter");
+
+  plantes.forEach((plante) => {
+    const option = document.createElement("option");
+    option.textContent = `${plante.category}`;
+    option.value = `${plante.category}`;
+
+    let bool = true;
+    document.querySelectorAll("#category-filter option").forEach((elem) => {
+      if (plante.category === elem.value) {
+        bool = false;
+      }
+    });
+
+    if (bool) {
+      filtreInput.appendChild(option);
+    }
+  });
+
+  filtreInput.addEventListener("change", (event) => {
+    const optionSelection = event.target.value;
+    if (optionSelection === "") {
+      afficherCarte(plants);
+      return;
+    }
+
+    const plantesFiltrer = plants.filter((plant) =>
+      plant.category.includes(optionSelection)
+    );
+
+    afficherCarte(plantesFiltrer);
+  });
 }
 
 // function modifierPlante (id) {
@@ -262,6 +307,7 @@ async function fetchPlants() {
     afficherCarte(plants)
     rechercherPlante(plants)
     KPI(plants)
+    filtrerParCategorie(plants)
     console.log(plants);
   } catch (error) {
     console.error("Failed to fetch plants:", error);

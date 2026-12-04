@@ -84,6 +84,30 @@ function afficherCarte() {
     b2.textContent = `  ${totalPrix.toFixed(2).replace(".", ",")} DH`
     span3.append(b2)
     div2.appendChild(span3)
+
+    const div3 = document.createElement("div")
+    div3.className = "mt-auto flex items-center justify-between border-t border-[#DDE3D6] pt-1"
+    article.appendChild(div3)
+
+    const modifierBtn = document.createElement("button")
+    modifierBtn.className = "h-11 px-2 text-sm font-semibold text-[#03a85b] border border-[#2F6B3F] rounded-full px-8 hover:bg-[#03a85b] hover:text-white hover:border-[#03a85b] mt-2"
+    modifierBtn.textContent = "Modifier"
+    modifierBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      modifierPlante(plant.id)
+    })
+    div3.appendChild(modifierBtn)
+
+    const supprimerBtn = document.createElement("button")
+    supprimerBtn.className = "h-11 px-2 text-sm font-semibold text-[#9B1C1C] border border-[#9B1C1C] rounded-full px-6 hover:bg-[#9B1C1C] hover:text-white mt-2"
+    supprimerBtn.textContent = "Supprimer"
+    supprimerBtn.addEventListener("click", () => {
+      if (confirm(`voulez-vous vraiment supprimer ${plant.name}`)) {
+        supprimerPlante(plant.id)
+      }
+    })
+
+    div3.appendChild(supprimerBtn)
   })
   KPI(plants)
 }

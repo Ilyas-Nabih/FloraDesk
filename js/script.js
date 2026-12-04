@@ -1,6 +1,6 @@
 let plants = [];
 const formulaire = document.getElementById("plant-form")
-
+let idmodification = null;
 
 
 function KPI(list){
@@ -172,6 +172,34 @@ function validationDesChamps (nom, prix, quantite, image){
   return valid;
 }
 
+function reinitialiserFormulaire() {
+  idmodification = null;
+  formulaire.reset();
+
+  document.getElementById("name").disabled = false;
+  document.getElementById("image").disabled = false;
+  document.getElementById("image").classList.remove("hidden");
+  document.getElementById("img-label").classList.remove("hidden");
+  document.getElementById("image-hint").classList.remove("hidden");
+  document.getElementById("name-hint").classList.remove("hidden");
+  document.getElementById("name-label").textContent = "Nom *";
+
+
+  document.getElementById("form-title").textContent = "Ajouter une plante";
+  document.getElementById("sous-tit").classList.remove("hidden");
+  document.getElementById("cancel-btn").classList.add("hidden");
+  document.getElementById("name-error").classList.add("hidden");
+  document.getElementById("quantity-error").classList.add("hidden");
+  document.getElementById("price-error").classList.add("hidden");
+  document.getElementById("image-error").classList.add("hidden");
+  document.getElementById("sub-btn").textContent = "Ajouter";
+}
+
+document.getElementById("cancel-btn").addEventListener("click", (e) => {
+  e.preventDefault();
+  reinitialiserFormulaire();
+});
+
 function ajouterPlante(event) {
   event.preventDefault();
   const nom = document.getElementById("name");
@@ -182,19 +210,85 @@ function ajouterPlante(event) {
 
   if (!validationDesChamps(nom, prix, quantite, image)) return;
   
-  const nouvPlante = {
-    "id": "plt-" + (plants.length + 1),
-    "name": nom.value.trim(),
-    "category": genre.value,
-    "quantity": Number(quantite.value.trim()),
-    "price": Number(prix.value.trim().replace(",", ".")),
-    "image": `${image.value.trim()}`,
-  };
-  plants.push(nouvPlante);
-  console.log(nouvPlante)
-  afficherCarte(plants);
+  if (idmodification) {
+    const plant = plants.find((item) => item.id === idmodification);
+    if (plant) {
+      plant.category = genre.value;
+      plant.price = Number(prix.value.trim().replace(",", "."));
+      plant.quantity = Number(quantite.value.trim());
+    }
+    reinitialiserFormulaire();
+    afficherCarte();            
+    alert("La plante a été modifiée avec succès !");
+  } else {
+    const nouvPlante = {
+      id: "plt-" + Date.now(),
+      name: nom.value.trim(),
+      category: genre.value,
+      quantity: Number(quantite.value.trim()),
+      price: Number(prix.value.trim().replace(",", ".")),
+      image: `${image.value.trim()}`,
+    };
+    plants.push(nouvPlante);
+    afficherCarte();            
+    alert("La plante a été ajoutée avec succès !");
+  }
   formulaire.reset();
 }
+
+
+function modifierPlante(id) {
+  const nomErreur = document.getElementById("name-error");
+  const quantiteErreur = document.getElementById("quantity-error");
+  const prixErreur = document.getElementById("price-error");
+  const imageErreur = document.getElementById("image-error");
+  nomErreur.classList.add("hidden");
+  quantiteErreur.classList.add("hidden");
+  prixErreur.classList.add("hidden");
+  imageErreur.classList.add("hidden");
+  formulaire.reset();
+  const plant = plants.find((item) => item.id === id);
+  if (!plant) return;
+
+  const nom = document.getElementById("name");
+  const genre = document.getElementById("category");
+  const prix = document.getElementById("price");
+  const quantite = document.getElementById("quantity");
+  const image = document.getElementById("image");
+  const ajoutBtn = document.getElementById("sub-btn");
+  const annulerBtn = document.getElementById("cancel-btn");
+  const ajoutTitre = document.getElementById("form-title");
+  const sousTit = document.getElementById("sous-tit"); 
+  const imgLabel = document.getElementById("img-label");
+  const imgHint = document.getElementById("image-hint");
+  const nameHint = document.getElementById("name-hint");
+  const nameLabel = document.getElementById("name-label");
+
+  idmodification = plant.id;
+
+
+  nom.disabled = true;
+  image.disabled = true;
+  image.classList.add("hidden");
+  imgLabel.classList.add("hidden");
+  imgHint.classList.add("hidden");
+  nameHint.classList.add("hidden");
+  nameLabel.textContent = "Nom";
+
+  
+  ajoutTitre.textContent = "Modification";
+  sousTit.classList.add("hidden");
+  annulerBtn.classList.remove("hidden");
+  ajoutBtn.textContent = "Enregistrer";
+
+
+  nom.value = plant.name;
+  genre.value = plant.category;
+  prix.value = plant.price;
+  quantite.value = plant.quantity;
+}
+
+
 
 async function fetchPlants() {
   try {

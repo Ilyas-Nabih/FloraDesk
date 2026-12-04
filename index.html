@@ -14,8 +14,7 @@
 
 <body class="font-sans">
 	<!-- Barre de navigation -->
-	<header
-		class="border-b bg-white px-4 py-3 md:flex md:items-center md:justify-between md:px-6 lg:px-8">
+	<header class="border-b bg-white px-4 py-3 md:flex md:items-center md:justify-between md:px-6 lg:px-8">
 		<div class="flex gap-2">
 			<img src="assets/photos/logo-icon.svg" alt="logo-icon" class="h-12 mb-3">
 			<h1 class="mb-3 mt-2 text-xl font-bold text-[#2F6B3F] md:mb-0">FloraDesk</h1>
@@ -82,23 +81,23 @@
 				<p id="sto-crit-article" class="text-2xl font-bold"></p>
 			</article>
 		</section>
-		
+
 		<section class="lg:col-span-4">
 			<article>
 				<form id="plant-form" class="grid gap-4 rounded-xl border bg-white p-5 md:grid-cols-2 lg:grid-cols-4">
 					<div class="md:col-span-2 lg:col-span-4">
 						<h2 id="form-title" class="text-xl font-bold">Ajouter une plante</h2>
-						<p class="mt-2 text-sm">Champs * obligatoires.</p>
+						<p id="sous-tit" class="mt-2 text-sm">Champs * obligatoires.</p>
 					</div>
 
 					<!-- Nom -->
 					<div>
-						<label for="name" class="mb-1 block font-semibold">Nom *</label>
+						<label id="name-label" for="name" class="mb-1 block font-semibold">Nom *</label>
 						<input id="name" name="name" type="text" placeholder="Ex. Hortensia bleu"
 							class="h-11 w-full rounded-lg border border-slate-500 bg-white px-3 text-base " />
 						<p id="name-hint" class="mt-1 text-sm">2 à 50 lettres.</p>
 						<p id="name-error" class="mt-1 hidden text-sm font-semibold text-red-500"></p>
-						
+
 					</div>
 
 					<!-- Catégorie -->
@@ -133,26 +132,21 @@
 
 					<!-- image -->
 					<div class="md:col-span-2 lg:col-span-4">
-						<label for="image" class="mb-1 block font-semibold">URL de l'image</label>
+						<label id="img-label" for="image" class="mb-1 block font-semibold">URL de l'image</label>
 						<input id="image" name="image" type="text" inputmode="url"
 							placeholder="https://exemple.com/photo.jpg"
 							class="h-11 w-full rounded-lg border border-slate-500 bg-white px-3 text-base " />
 						<p id="image-hint" class="mt-1 text-sm">Optionnel</p>
 						<p id="image-error" class="mt-1 hidden text-sm font-semibold text-red-500"></p>
 					</div>
-					<!-- Alerte stock critique -->
-					<!-- <p id="critical-alert" role="status"
-						class="hidden rounded-lg border bg-orange-100 px-3 py-2 text-sm font-semibold md:col-span-2 lg:col-span-4">
-						Stock critique : signalé dans l'inventaire.
-					</p> -->
 
 					<!-- Actions -->
 					<div class="flex justify-end gap-3 md:col-span-2 lg:col-span-4">
-						<!-- <button type="button"
-							class="h-11 rounded-lg border border-slate-500 bg-white px-5 font-semibold ">
+						<button type="button" id="cancel-btn"
+							class="h-11 rounded-lg border border-slate-500 bg-white px-5 font-semibold hidden hover:bg-slate-300">
 							Annuler
-						</button> -->
-						<button type="submit"
+						</button>
+						<button type="submit" id="sub-btn"
 							class="h-11 rounded-lg bg-[#306B3F] px-5 font-semibold text-white hover:bg-[#1F4D2E] ">
 							Ajouter
 						</button>
@@ -174,16 +168,13 @@
 				<select id="category-filter"
 					class="h-11 w-full rounded-lg border border-slate-500 bg-white px-3 text-base ">
 					<option value="">Toutes catégories</option>
-					<option>Plante d'intérieur</option>
-					<option>Aromatique</option>
-					<option>Arbre fruitier</option>
-					<option>Succulente</option>
 				</select>
 			</div>
 
 			<div>
 				<label for="sort" class="sr-only">Trier les plantes</label>
 				<select id="sort" class="h-11 w-full rounded-lg border border-slate-500 bg-white px-3 text-base ">
+					<option value="">-</option>
 					<option value="name-asc">Trier : nom A→Z</option>
 					<option value="name-desc">Trier : nom Z→A</option>
 					<option value="price-asc">Trier : prix croissant</option>
@@ -192,8 +183,12 @@
 					<option value="quantity-desc">Trier : quantité décroissante</option>
 				</select>
 			</div>
+			<button type="button" id="reset-btn"
+				class="h-11 rounded-lg border border-slate-500 bg-white px-4 font-semibold hover:bg-slate-300">
+				Réinitialiser
+			</button>
 		</section>
-		<section id="conteneur" 
+		<section id="conteneur"
 			class="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 lg:col-span-4 lg:grid-cols-[repeat(auto-fill,minmax(240px,1fr))]">
 
 			<!-- Carte : en stock -->

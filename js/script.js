@@ -203,9 +203,14 @@ function reinitialiserFormulaire() {
   document.getElementById("name-hint").classList.remove("hidden");
   document.getElementById("name-label").textContent = "Nom *";
 
+
   document.getElementById("form-title").textContent = "Ajouter une plante";
   document.getElementById("sous-tit").classList.remove("hidden");
   document.getElementById("cancel-btn").classList.add("hidden");
+  document.getElementById("name-error").classList.add("hidden");
+  document.getElementById("quantity-error").classList.add("hidden");
+  document.getElementById("price-error").classList.add("hidden");
+  document.getElementById("image-error").classList.add("hidden");
   document.getElementById("sub-btn").textContent = "Ajouter";
 }
 
@@ -247,7 +252,7 @@ function ajouterPlante(event) {
     alert("La plante a été ajoutée avec succès !");
   }
 
-  afficherCarte(plants);
+  appliquerTout();          
   KPI(plants);
   filtrerParCategorie(plants);
 }
@@ -255,17 +260,13 @@ function ajouterPlante(event) {
 
 function supprimerPlante(id) {
   plants = plants.filter((p) => p.id !== id);
-  afficherCarte(plants);
+  appliquerTout();          
   KPI(plants);
 }
 
 function rechercherPlante() {
   const rechercheInput = document.getElementById("search")
-  rechercheInput.addEventListener("input", (event) => {
-    const input = event.target.value.trim().toLowerCase();
-    const planteChercher = plants.filter((plant) => plant.name.toLowerCase().includes(input));
-    afficherCarte(planteChercher)
-  })
+  rechercheInput.addEventListener("input", appliquerTout);   
 }
 
 function filtrerParCategorie(plantes) {
@@ -288,20 +289,44 @@ function filtrerParCategorie(plantes) {
     }
   });
 
-  filtreInput.addEventListener("change", (event) => {
-    const optionSelection = event.target.value;
-    if (optionSelection === "") {
-      afficherCarte(plants);
-      return;
-    }
-
-    const plantesFiltrer = plants.filter((plant) =>
-      plant.category.includes(optionSelection)
-    );
-
-    afficherCarte(plantesFiltrer);
-  });
+  filtreInput.addEventListener("change", appliquerTout);     
 }
+
+
+
+
+function trierPlantes(list, critere) {
+  const copie = [...list];
+  switch (critere) {
+    case "name-asc":      return copie.sort((a, b) => a.name.localeCompare(b.name, "fr"));
+    case "name-desc":     return copie.sort((a, b) => b.name.localeCompare(a.name, "fr"));
+    case "price-asc":     return copie.sort((a, b) => a.price - b.price);
+    case "price-desc":    return copie.sort((a, b) => b.price - a.price);
+    case "quantity-asc":  return copie.sort((a, b) => a.quantity - b.quantity);
+    case "quantity-desc": return copie.sort((a, b) => b.quantity - a.quantity);
+    default:              return copie;
+  }
+}
+
+
+function appliquerTout() {
+  const recherche = document.getElementById("search").value.trim().toLowerCase();
+  const categorie = document.getElementById("category-filter").value;
+  const critere = document.getElementById("sort").value;
+
+  let resultat = plants.filter((plant) =>
+    plant.name.toLowerCase().includes(recherche) &&
+    (categorie === "" || plant.category === categorie)
+  );
+
+  resultat = trierPlantes(resultat, critere);
+  afficherCarte(resultat);
+}
+
+
+document.getElementById("sort").addEventListener("change", appliquerTout);
+
+
 
 function modifierPlante(id) {
   const nomErreur = document.getElementById("name-error");
@@ -324,7 +349,7 @@ function modifierPlante(id) {
   const ajoutBtn = document.getElementById("sub-btn");
   const annulerBtn = document.getElementById("cancel-btn");
   const ajoutTitre = document.getElementById("form-title");
-  const sousTit = document.getElementById("sous-tit");
+  const sousTit = document.getElementById("sous-tit"); 
   const imgLabel = document.getElementById("img-label");
   const imgHint = document.getElementById("image-hint");
   const nameHint = document.getElementById("name-hint");
@@ -341,7 +366,7 @@ function modifierPlante(id) {
   nameHint.classList.add("hidden");
   nameLabel.textContent = "Nom";
 
-  // Changer les textes du formulaire
+  
   ajoutTitre.textContent = "Modification";
   sousTit.classList.add("hidden");
   annulerBtn.classList.remove("hidden");
@@ -363,7 +388,7 @@ async function fetchPlants() {
 
     const data = await response.json();
     plants = data.plants;
-    afficherCarte(plants)
+    appliquerTout()
     rechercherPlante(plants)
     KPI(plants)
     filtrerParCategorie(plants)
@@ -375,22 +400,22 @@ async function fetchPlants() {
 
 fetchPlants();
 
-async function fetchMeteo(city){
+// async function fetchMeteo(city){
 
 
-const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`)
+// const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`)
 
 
-const data = await response.json()
+// const data = await response.json()
 
-const resulta = data.results
-console.log(resulta);
+// const resulta = data.results
+// console.log(resulta);
 
 
 
- console.log(resulta[0].name);
+//  console.log(resulta[0].name);
  
 
   
-}
-fetchMeteo("Marrakesh")
+// }
+// fetchMeteo("Marrakesh")

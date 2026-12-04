@@ -309,6 +309,16 @@ function trierPlantes(list, critere) {
 }
 
 
+function reinitialiserFiltres() {
+  document.getElementById("search").value = "";
+  document.getElementById("category-filter").value = "";
+  document.getElementById("sort").value = "";
+
+  appliquerTout();
+}
+document.getElementById("reset-btn").addEventListener("click", reinitialiserFiltres);
+
+
 function appliquerTout() {
   const recherche = document.getElementById("search").value.trim().toLowerCase();
   const categorie = document.getElementById("category-filter").value;

@@ -237,6 +237,13 @@ function ajouterPlante(event) {
 }
 
 
+function supprimerPlante(id) {
+  plants = plants.filter((p) => p.id !== id);
+  afficherCarte(plants);
+  KPI(plants);
+}
+
+
 function modifierPlante(id) {
   const nomErreur = document.getElementById("name-error");
   const quantiteErreur = document.getElementById("quantity-error");

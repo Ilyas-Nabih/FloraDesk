@@ -418,12 +418,12 @@ fetchPlants();
 
 // const data = await response.json()
 
-// const resulta = data.results
-// console.log(resulta);
+// const resultat = data.results
+// console.log(resultat);
 
 
 
-//  console.log(resulta[0].name);
+//  console.log(resultat[0].name);
  
 
   

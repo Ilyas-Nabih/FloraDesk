@@ -97,6 +97,7 @@
 						<input id="name" name="name" type="text" placeholder="Ex. Hortensia bleu"
 							class="h-11 w-full rounded-lg border border-slate-500 bg-white px-3 text-base " />
 						<p id="name-hint" class="mt-1 text-sm">2 à 50 lettres.</p>
+						<p id="name-error" class="mt-1 hidden text-sm font-semibold text-red-500"></p>
 						
 					</div>
 
@@ -118,6 +119,7 @@
 							<input id="quantity" name="quantity" type="text" inputmode="numeric" placeholder="Ex. 6"
 								class="h-11 w-full rounded-lg border border-slate-500 bg-white px-3 text-base " />
 							<p id="quantity-hint" class="mt-1 text-sm ">Entier ≥ 0</p>
+							<p id="quantity-error" class="mt-1 hidden text-sm font-semibold text-red-500"></p>
 						</div>
 
 						<div>
@@ -125,7 +127,7 @@
 							<input id="price" name="price" type="text" placeholder="Ex. 12,90"
 								class="h-11 w-full rounded-lg border border-slate-500 bg-white px-3 text-base " />
 							<p id="price-hint" class="mt-1 text-sm ">Nombre positif</p>
-							<p id="price-error" class="mt-1 hidden text-sm font-semibold"></p>
+							<p id="price-error" class="mt-1 hidden text-sm font-semibold text-red-500"></p>
 						</div>
 					</div>
 
@@ -135,8 +137,8 @@
 						<input id="image" name="image" type="text" inputmode="url"
 							placeholder="https://exemple.com/photo.jpg"
 							class="h-11 w-full rounded-lg border border-slate-500 bg-white px-3 text-base " />
-						<p id="image-hint" class="mt-1 text-sm">Optionnel
-						</p>
+						<p id="image-hint" class="mt-1 text-sm">Optionnel</p>
+						<p id="image-error" class="mt-1 hidden text-sm font-semibold text-red-500"></p>
 					</div>
 					<!-- Alerte stock critique -->
 					<!-- <p id="critical-alert" role="status"

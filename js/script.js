@@ -20,7 +20,7 @@ function KPI(list){
   
   const p3 = document.getElementById("prix-tot-article");
   prixTotal = list.reduce((sum, plant) => sum + plant.quantity * plant.price, 0);
-  p3.textContent = prixTotal.toFixed(2) + " DH"
+  p3.textContent = prixTotal.toFixed(2).replace(".", ",") + " DH"
 
   const p4 = document.getElementById("sto-crit-article");
   stockCritique = list.filter((plant) => plant.quantity <= 5).length;
@@ -57,7 +57,7 @@ function afficherCarte() {
     span1.textContent = "En stock"
     
     if (plant.quantity <= 5) {
-      span1.className = "rounded-full border border-[#B45309] bg-red-100 px-2.5 py-0.5 text-xs font-semibold text-[#8A3B04]"
+      span1.className = "rounded-full border border-[#B45309] bg-red-100 px-2.5 py-0.5 text-xs font-semibold text-[#8A3B04] shrink-0 mt-1"
       span1.textContent = "Stock critique"
     }
     div1.appendChild(span1)
@@ -81,7 +81,7 @@ function afficherCarte() {
     span3.textContent = `${plant.price} DH / unité`
     const b2 = document.createElement("b")
     let totalPrix = plant.price * plant.quantity;
-    b2.textContent = `  ${totalPrix.toFixed(2)} DH`
+    b2.textContent = `  ${totalPrix.toFixed(2).replace(".", ",")} DH`
     span3.append(b2)
     div2.appendChild(span3)
   })
@@ -90,21 +90,81 @@ function afficherCarte() {
 
 formulaire.addEventListener("submit", ajouterPlante);
 
+function validationDesChamps (nom, prix, quantite, image){
+  let valid = true;
+  const validName = /^[\p{L}' ]{2,50}$/u;
+  const validQuantity = /^\d+$/;
+  const validPrice = /^\d+([.,]\d{1,2})?$/;
+  const validURL = /^$|^https?:\/\/\S+\.\S+$/i;
+  const nomErreur = document.getElementById("name-error");
+  const quantiteErreur = document.getElementById("quantity-error");
+  const prixErreur = document.getElementById("price-error");
+  const imageErreur = document.getElementById("image-error");
+
+  if (validName.test(nom.value.trim())) {
+    nom.setAttribute("aria-invalid", "false");
+    nomErreur.textContent = "";
+    nomErreur.classList.add("hidden");
+  } else {
+    nom.setAttribute("aria-invalid", "true");
+    nomErreur.textContent = "Le nom doit contenir entre 2 et 50 caractères.";
+    nomErreur.classList.remove("hidden");
+    valid = false;
+  }
+
+  if (validQuantity.test(quantite.value.trim())) {
+    quantite.setAttribute("aria-invalid", "false");
+    quantiteErreur.textContent = "";
+    quantiteErreur.classList.add("hidden");
+  } else {
+    quantite.setAttribute("aria-invalid", "true");
+    quantiteErreur.textContent = "Entrez un nombre entier, 0 ou plus.";
+    quantiteErreur.classList.remove("hidden");
+    valid = false;
+  }
+
+  if (validPrice.test(Number(prix.value.trim().replace(",", "."))) && Number(prix.value.trim().replace(",", ".")) > 0) {
+    prix.setAttribute("aria-invalid", "false");
+    prixErreur.textContent = "";
+    prixErreur.classList.add("hidden",);
+  } else {
+    prix.setAttribute("aria-invalid", "true");
+    prixErreur.textContent = "Prix invalide, ex. 12,90.";
+    prixErreur.classList.remove("hidden");
+    valid = false;
+  }
+
+  if (validURL.test(image.value.trim())) {
+    image.setAttribute("aria-invalid", "false");
+    imageErreur.textContent = "";
+    imageErreur.classList.add("hidden");
+  } else {
+    image.setAttribute("aria-invalid", "true");
+    imageErreur.textContent = "Entrez un lien commençant par http:// ou https://";
+    imageErreur.classList.remove("hidden");
+    valid = false;
+  }
+
+  return valid;
+}
+
 function ajouterPlante(event) {
   event.preventDefault();
-  const nom = document.getElementById("name").value.trim();
-  const genre = document.getElementById("category").value;
-  const prix = document.getElementById("price").value.trim().replace(",", ".");
-  const quantite = document.getElementById("quantity").value.trim();
-  const image = document.getElementById("image").value.trim();
+  const nom = document.getElementById("name");
+  const genre = document.getElementById("category");
+  const prix = document.getElementById("price");
+  const quantite = document.getElementById("quantity");
+  const image = document.getElementById("image");
+
+  if (!validationDesChamps(nom, prix, quantite, image)) return;
   
   const nouvPlante = {
     "id": "plt-" + (plants.length + 1),
-    "name": nom,
-    "category": genre,
-    "quantity": Number(quantite),
-    "price": Number(prix),
-    "image": `${image}`,
+    "name": nom.value.trim(),
+    "category": genre.value,
+    "quantity": Number(quantite.value.trim()),
+    "price": Number(prix.value.trim().replace(",", ".")),
+    "image": `${image.value.trim()}`,
   };
   plants.push(nouvPlante);
   console.log(nouvPlante)

@@ -6,16 +6,6 @@ Projet réalisé dans le cadre de la formation **YouCode — Simplon** (Brief «
 
 ---
 
-## 📸 Captures d'écran
-
-> Ajoutez vos captures dans un dossier `assets/screenshots/` puis décommentez/adaptez les lignes ci-dessous.
-
-| Mobile (375px) | Tablette (768px) | Desktop (1440px) |
-|:---:|:---:|:---:|
-| ![Mobile](assets/screenshots/mobile.png) | ![Tablette](assets/screenshots/tablet.png) | ![Desktop](assets/screenshots/desktop.png) |
-
----
-
 ## 🔗 Liens
 
 - **🌐 Application déployée** : [Voir la démo en ligne]([https://VOTRE-LIEN-ICI](https://ilyas-nabih.github.io/FloraDesk/))
@@ -37,7 +27,7 @@ Calculés avec `filter` et `reduce`, mis à jour sans rechargement :
 - Sélection d'une ville marocaine (Tangier, Rabat, Youssoufia, Nador, Safi, Casablanca, Agadir, Marrakech, Meknès, Berkane)
 - Affichage de la **température**, du **vent**, de l'**humidité** et des **précipitations**
 - **Conseil d'arrosage** automatique selon la température
-- Gestion des états : **chargement** (`Chargement…`), **ville introuvable** et **erreur réseau** (`try / catch`)
+- Gestion des états : **chargement** (`Chargement…`) et **erreur réseau** (`try / catch`)
 
 ### 🪴 Gestion de l'inventaire (CRUD complet)
 - **Chargement initial** depuis `js/plants.json` via `fetch` + `async / await`
@@ -110,18 +100,7 @@ cd FloraDesk
 
 ### 2. Lancer un serveur local
 
-**Option A — VS Code (recommandé)** : installer l'extension **Live Server**, puis clic droit sur `index.html` → *Open with Live Server*.
-
-**Option B — Python**
-```bash
-python -m http.server 5500
-```
-Puis ouvrir http://localhost:5500
-
-**Option C — Node.js**
-```bash
-npx serve .
-```
+VS Code (recommandé)** : installer l'extension **Live Server**, puis clic droit sur `index.html` → *Open with Live Server*.
 
 > Une connexion Internet est requise pour Tailwind (CDN), la police Google Fonts et l'API météo.
 
@@ -147,37 +126,7 @@ npx serve .
 
 ---
 
-## 🗺️ Pistes d'amélioration
-
-- [ ] Persistance avec `localStorage` (inventaire + dernière ville sélectionnée)
-- [ ] *Empty state* dédié quand aucun résultat ne correspond à la recherche
-- [ ] Loader pendant le chargement de `plants.json`
-- [ ] Séparation du code en modules (`api.js`, `render.js`, `validation.js`)
-- [ ] Suivi d'arrosage par dates, module de vente rapide, export CSV
-
----
-
-## 🔀 Workflow Git
-
-Commits conventionnels utilisés :
-
-| Préfixe | Utilisation |
-|---|---|
-| `feat:` | Nouvelle fonctionnalité |
-| `fix:` | Correction de bug |
-| `style:` | Changement visuel / CSS |
-| `refactor:` | Réorganisation du code |
-| `docs:` | Documentation |
-
----
-
 ## 👤 Auteur
 
-**Ilyas Nabih** — Formation YouCode, promotion 2026-2027
+**Ilyas Nabih** — Formation YouCode, promotion 2026-2028
 GitHub : [@Ilyas-Nabih](https://github.com/Ilyas-Nabih)
-
----
-
-## 📄 Licence
-
-Projet pédagogique — usage libre à des fins d'apprentissage.

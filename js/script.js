@@ -309,6 +309,16 @@ function trierPlantes(list, critere) {
 }
 
 
+function reinitialiserFiltres() {
+  document.getElementById("search").value = "";
+  document.getElementById("category-filter").value = "";
+  document.getElementById("sort").value = "";
+
+  appliquerTout();
+}
+document.getElementById("reset-btn").addEventListener("click", reinitialiserFiltres);
+
+
 function appliquerTout() {
   const recherche = document.getElementById("search").value.trim().toLowerCase();
   const categorie = document.getElementById("category-filter").value;
@@ -413,12 +423,12 @@ fetchPlants();
 
 // const data = await response.json()
 
-// const resulta = data.results
-// console.log(resulta);
+// const resultat = data.results
+// console.log(resultat);
 
 
 
-//  console.log(resulta[0].name);
+//  console.log(resultat[0].name);
  
 
   

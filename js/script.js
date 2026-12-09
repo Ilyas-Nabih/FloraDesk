@@ -1,9 +1,8 @@
 let plants = [];
-const formulaire = document.getElementById("plant-form")
+const formulaire = document.getElementById("plant-form");
 let idmodification = null;
 
-
-function KPI(list){
+function KPI(list) {
   let reference = 0;
   let prixTotal = 0;
   let quantiteTotal = 0;
@@ -190,6 +189,8 @@ function validationDesChamps(event) {
   return valid;
 }
 
+formulaire.addEventListener("input", validationDesChamps);
+
 function reinitialiserFormulaire() {
   idmodification = null;
   formulaire.reset();
@@ -226,8 +227,8 @@ function ajouterPlante(event) {
   const quantite = document.getElementById("quantity");
   const image = document.getElementById("image");
 
-  if (!validationDesChamps(nom, prix, quantite, image)) return;
-  
+  if (!validationDesChamps()) return;
+
   if (idmodification) {
     const plant = plants.find((item) => item.id === idmodification);
     if (plant) {
@@ -236,7 +237,6 @@ function ajouterPlante(event) {
       plant.quantity = Number(quantite.value.trim());
     }
     reinitialiserFormulaire();
-    afficherCarte();            
     alert("La plante a été modifiée avec succès !");
   } else {
     const nouvPlante = {
@@ -248,7 +248,7 @@ function ajouterPlante(event) {
       image: `${image.value.trim()}` || "https://placehold.co/600x400" ,
     };
     plants.push(nouvPlante);
-    afficherCarte();            
+    formulaire.reset();
     alert("La plante a été ajoutée avec succès !");
   }
 
@@ -334,11 +334,8 @@ function appliquerTout() {
 }
 
 
-function supprimerPlante(id) {
-  plants = plants.filter((p) => p.id !== id);
-  afficherCarte(plants);
-  KPI(plants);
-}
+document.getElementById("sort").addEventListener("change", appliquerTout);
+
 
 
 function modifierPlante(id) {
@@ -391,8 +388,6 @@ function modifierPlante(id) {
   prix.value = plant.price;
   quantite.value = plant.quantity;
 }
-
-
 
 async function fetchPlants() {
   try {

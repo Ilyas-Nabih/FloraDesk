@@ -245,7 +245,7 @@ function ajouterPlante(event) {
       category: genre.value,
       quantity: Number(quantite.value.trim()),
       price: Number(prix.value.trim().replace(",", ".")),
-      image: `${image.value.trim()}`,
+      image: `${image.value.trim()}` || "https://placehold.co/600x400" ,
     };
     plants.push(nouvPlante);
     afficherCarte();            
@@ -398,7 +398,7 @@ async function fetchPlants() {
   try {
     const response = await fetch("js/plants.json");
     if (!response.ok) {
-      throw new Error(`Could not fetch data (HTTP ${response.status})`);
+      throw new Error(`on n'a pas pu fetcher les donnees (HTTP ${response.status})`);
     }
 
     const data = await response.json();
@@ -415,22 +415,92 @@ async function fetchPlants() {
 
 fetchPlants();
 
-// async function fetchMeteo(city){
+
+const city = document.querySelector("#city")
+const Ville = document.querySelector("#Ville")
+const temperature = document.getElementById("temperature")
+const meteoDetails = document.getElementById("meteo-details")
+const conseilArrosage = document.getElementById("conseil-arrosage")
 
 
-// const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`)
+function conseil(temp) {
+  if (temp >= 35) return "Chaleur extrême : arrosez tôt le matin et en soirée, et ombrez les jeunes plants."
+  if (temp >= 30) return "Forte chaleur : arrosez tôt le matin ou en soirée."
+  if (temp >= 20) return "Température douce : maintenez votre arrosage habituel."
+  if (temp > 5)   return "Temps frais : réduisez l'arrosage, le sol sèche moins vite."
+  return "Risque de froid : arrosez peu, en milieu de journée, et protégez les plantes sensibles."
+}
 
+async function fetchMeteo(city) {
+  if (!city) {
+    Ville.textContent = "";
+    temperature.textContent = "-- °C"
+    meteoDetails.textContent = ""
+    conseilArrosage.textContent = ""
+    return;
+  }
 
-// const data = await response.json()
+  try {
+    Ville.textContent = "Chargement…"
+    meteoDetails.textContent = "Chargement…"
+    temperature.textContent = "Chargement…"
+    conseilArrosage.textContent = "Chargement…"
+    const response = await fetch(
+      `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=fr&format=json&countryCode=MA`
+    );
+    const data = await response.json();
 
-// const resultat = data.results
-// console.log(resultat);
+    if (!data.results || data.results.length === 0) {
+      Ville.textContent = "Ville introuvable";
+      return;
+    }
 
+    
+  const { latitude, longitude } = data.results[0]
 
+  console.log(latitude);
+  console.log(longitude)
 
-//  console.log(resultat[0].name);
- 
+    
+
+    Ville.textContent = `${data.results[0].name} · ${data.results[0].country}`;
 
   
-// }
-// fetchMeteo("Marrakesh")
+
+       const response2 = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,precipitation,weather_code,relative_humidity_2m`)
+       
+       const data2 = await response2.json()
+       
+       
+      const current  =  data2.current
+
+      console.log(current);
+
+      const {temperature_2m, wind_speed_10m, relative_humidity_2m, precipitation} = current
+      console.log(temperature_2m);
+      console.log(wind_speed_10m);
+      console.log(relative_humidity_2m);
+      console.log(precipitation);
+
+      temperature.textContent = `${temperature_2m} °C`
+      meteoDetails.textContent = `Vent : ${wind_speed_10m} km/h · Humidité : ${relative_humidity_2m}% · Pluie : ${precipitation} mm`
+      conseilArrosage.textContent = conseil(temperature_2m)
+ 
+      // const {} = current
+      
+       
+
+  
+  } catch (error) {
+    console.error(error);
+    Ville.textContent = "Erreur de connexion";
+    meteoDetails.textContent = ""
+    temperature.textContent = ""
+    conseilArrosage.textContent = ""
+  }
+
+ 
+}
+city.addEventListener("change", () => {
+  fetchMeteo(city.value);
+});

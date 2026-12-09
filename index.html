@@ -12,16 +12,16 @@
 	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
 </head>
 
-<body class="bg-flora-bg font-sans text-flora-ink">
+<body class="font-sans">
 	<!-- Barre de navigation -->
-	<header class="border-b border-flora-line bg-white px-4 py-3 md:flex md:items-center md:justify-between md:px-6 lg:px-8">
+	<header
+		class="border-b bg-white px-4 py-3 md:flex md:items-center md:justify-between md:px-6 lg:px-8">
 		<div class="flex gap-2">
 			<img src="assets/photos/logo-icon.svg" alt="logo-icon" class="h-12 mb-3">
 			<h1 class="mb-3 mt-2 text-xl font-bold text-[#2F6B3F] md:mb-0">FloraDesk</h1>
 		</div>
 		<label for="city" class="sr-only">Ville de la pépinière</label>
-		<select id="city"
-			class="h-11 w-full rounded-lg border border-slate-500 bg-white px-3 text-base md:w-56">
+		<select id="city" class="h-11 w-full rounded-lg border border-slate-500 bg-white px-3 text-base md:w-56">
 			<option selected>Tanger</option>
 			<option>Rabat</option>
 			<option>Youssoufia</option>
@@ -38,7 +38,8 @@
 	<main class="mx-auto grid max-w-md gap-3 p-4 md:max-w-3xl md:gap-4 md:p-6 lg:max-w-7xl lg:grid-cols-4 lg:p-8">
 
 
-		<div class="max-w-md rounded-2xl bg-[#244E2B] p-6 text-white font-sans shadow-sm md:max-w-none lg:col-span-2 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:flex lg:flex-col lg:justify-center">
+		<div
+			class="max-w-md rounded-2xl bg-[#244E2B] p-6 text-white font-sans shadow-sm md:max-w-none lg:col-span-2 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:flex lg:flex-col lg:justify-center">
 
 			<p class="text-sm font-normal text-[#C2D8C6]">
 				Pépinière · Tanger
@@ -59,45 +60,43 @@
 		</div>
 
 		<!-- KPIs -->
-		<section aria-label="Indicateurs du stock" class="grid grid-cols-2 gap-3 md:gap-4 lg:contents">
-			<article class="rounded-xl border border-flora-line bg-white p-4">
-				<h3 class="text-sm text-flora-muted">Références</h3>
-				<p class="text-3xl font-bold">5</p>
+		<section class="grid grid-cols-2 gap-3 md:gap-4 lg:contents">
+			<article class="rounded-xl border bg-white p-4">
+				<h3 class="text-sm">Références</h3>
+				<p id="ref-article" class="text-3xl font-bold"></p>
 			</article>
 
-			<article class="rounded-xl border border-flora-line bg-white p-4">
-				<h3 class="text-sm text-flora-muted">Quantité totale</h3>
-				<p class="text-3xl font-bold">237</p>
+			<article class="rounded-xl border bg-white p-4">
+				<h3 class="text-sm">Quantité totale</h3>
+				<p id="quant-article" class="text-3xl font-bold"></p>
 			</article>
 
-			<article class="rounded-xl border border-flora-line bg-white p-4 lg:col-start-2 lg:row-start-2">
-				<h3 class="text-sm text-flora-muted">Valeur du stock</h3>
+			<article class="rounded-xl border bg-white p-4 lg:col-start-2 lg:row-start-2">
+				<h3 class="text-sm ">Valeur du stock</h3>
 				<p class="text-3xl font-bold">2552,20 MAD</p>
 			</article>
 
 			<!-- Stock critique -->
-			<article class="rounded-xl border border-flora-warn bg-white p-4 lg:col-start-1 lg:row-start-2">
-				<h3 class="text-sm text-flora-muted">Stock critique</h3>
-				<p class="text-3xl font-bold text-flora-warnInk">2</p>
+			<article class="rounded-xl border bg-white p-4 lg:col-start-1 lg:row-start-2">
+				<h3 class="text-sm">Stock critique</h3>
+				<p class="text-3xl font-bold">2</p>
 			</article>
 		</section>
 		<section class="lg:col-span-4">
 			<article>
-				<form id="plant-form" novalidate aria-labelledby="form-title"
-					class="grid gap-4 rounded-xl border border-flora-line bg-white p-5 md:grid-cols-2 lg:grid-cols-4">
+				<form id="plant-form" class="grid gap-4 rounded-xl border bg-white p-5 md:grid-cols-2 lg:grid-cols-4">
 					<div class="md:col-span-2 lg:col-span-4">
 						<h2 id="form-title" class="text-xl font-bold">Ajouter une plante</h2>
-						<p class="mt-2 text-sm text-flora-muted">Champs * obligatoires.</p>
+						<p class="mt-2 text-sm">Champs * obligatoires.</p>
 					</div>
 
 					<!-- Nom -->
 					<div>
 						<label for="name" class="mb-1 block font-semibold">Nom *</label>
 						<input id="name" name="name" type="text" placeholder="Ex. Hortensia bleu"
-							aria-describedby="name-hint name-error"
 							class="h-11 w-full rounded-lg border border-slate-500 bg-white px-3 text-base " />
-						<p id="name-hint" class="mt-1 text-sm text-flora-muted">2 à 50 lettres.</p>
-						<p id="name-error" class="mt-1 hidden text-sm font-semibold text-flora-error"></p>
+						<p id="name-hint" class="mt-1 text-sm">2 à 50 lettres.</p>
+						
 					</div>
 
 					<!-- Catégorie -->
@@ -116,27 +115,33 @@
 						<div>
 							<label for="quantity" class="mb-1 block font-semibold">Quantité *</label>
 							<input id="quantity" name="quantity" type="text" inputmode="numeric" placeholder="Ex. 6"
-								aria-describedby="quantity-hint quantity-error"
 								class="h-11 w-full rounded-lg border border-slate-500 bg-white px-3 text-base " />
-							<p id="quantity-hint" class="mt-1 text-sm text-flora-muted">Entier ≥ 0</p>
-							<p id="quantity-error" class="mt-1 hidden text-sm font-semibold text-flora-error"></p>
+							<p id="quantity-hint" class="mt-1 text-sm ">Entier ≥ 0</p>
 						</div>
 
 						<div>
 							<label for="price" class="mb-1 block font-semibold">Prix (MAD) *</label>
-							<input id="price" name="price" type="text" inputmode="decimal" placeholder="Ex. 12,90"
-								aria-describedby="price-hint price-error"
+							<input id="price" name="price" type="text" placeholder="Ex. 12,90"
 								class="h-11 w-full rounded-lg border border-slate-500 bg-white px-3 text-base " />
-							<p id="price-hint" class="mt-1 text-sm text-flora-muted">Nombre positif</p>
-							<p id="price-error" class="mt-1 hidden text-sm font-semibold text-flora-error"></p>
+							<p id="price-hint" class="mt-1 text-sm ">Nombre positif</p>
+							<p id="price-error" class="mt-1 hidden text-sm font-semibold"></p>
 						</div>
 					</div>
 
+					<!-- image -->
+					<div class="md:col-span-2 lg:col-span-4">
+						<label for="image" class="mb-1 block font-semibold">URL de l'image</label>
+						<input id="image" name="image" type="text" inputmode="url"
+							placeholder="https://exemple.com/photo.jpg"
+							class="h-11 w-full rounded-lg border border-slate-500 bg-white px-3 text-base " />
+						<p id="image-hint" class="mt-1 text-sm">Optionnel
+						</p>
+					</div>
 					<!-- Alerte stock critique -->
-					<p id="critical-alert" role="status"
-						class="hidden rounded-lg border border-flora-warn bg-orange-100 px-3 py-2 text-sm font-semibold text-flora-warn-ink md:col-span-2 lg:col-span-4">
+					<!-- <p id="critical-alert" role="status"
+						class="hidden rounded-lg border bg-orange-100 px-3 py-2 text-sm font-semibold md:col-span-2 lg:col-span-4">
 						Stock critique : signalé dans l'inventaire.
-					</p>
+					</p> -->
 
 					<!-- Actions -->
 					<div class="flex justify-end gap-3 md:col-span-2 lg:col-span-4">
@@ -149,11 +154,12 @@
 							Enregistrer
 						</button>
 					</div>
+
 				</form>
 			</article>
 		</section>
 
-		<section aria-label="Recherche, filtre et tri" class="flex flex-col gap-3 md:flex-row lg:col-span-4">
+		<section class="flex flex-col gap-3 md:flex-row lg:col-span-4">
 			<div class="md:flex-1">
 				<label for="search" class="sr-only">Rechercher une plante</label>
 				<input id="search" type="search" placeholder="Rechercher une plante…"
@@ -174,8 +180,7 @@
 
 			<div>
 				<label for="sort" class="sr-only">Trier les plantes</label>
-				<select id="sort"
-					class="h-11 w-full rounded-lg border border-slate-500 bg-white px-3 text-base ">
+				<select id="sort" class="h-11 w-full rounded-lg border border-slate-500 bg-white px-3 text-base ">
 					<option value="name-asc">Trier : nom A→Z</option>
 					<option value="name-desc">Trier : nom Z→A</option>
 					<option value="price-asc">Trier : prix croissant</option>
@@ -185,24 +190,20 @@
 				</select>
 			</div>
 		</section>
-		<section aria-label="Inventaire des plantes"
+		<section id="conteneur" 
 			class="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 lg:col-span-4 lg:grid-cols-[repeat(auto-fill,minmax(240px,1fr))]">
 
 			<!-- Carte : en stock -->
-			<article data-id="p-001" class="flex flex-col gap-3 rounded-xl border border-[#DDE3D6] bg-white p-4">
-				<!-- <div aria-hidden="true"
-					class="flex h-[72px] items-center justify-center rounded-lg bg-[#E3F1E6] text-3xl font-bold text-[#2F6B3F]">
-					A
-				</div> -->
+			<!-- <article class="flex flex-col gap-3 rounded-xl border border-[#DDE3D6] bg-white p-4"> -->
 
-				<div class="flex items-center justify-between gap-2">
+			<!-- <div class="flex items-center justify-between gap-2">
 					<h2 class="text-lg font-bold">Lavande</h2>
 					<span class="rounded-full bg-[#E3F1E6] px-2.5 py-0.5 text-xs font-semibold text-[#1F5A31]">
 						En stock
 					</span>
-				</div>
+				</div> -->
 
-				<p class="text-sm text-[#4A5B4E]">Aromatique</p>
+			<!-- <p class="text-sm text-[#4A5B4E]">Aromatique</p>
 
 				<div class="flex items-center justify-between gap-2 text-sm">
 					<span><b>120</b> unités</span>
@@ -219,24 +220,24 @@
 						Supprimer
 					</button>
 				</div>
-			</article>
+			</article> -->
 
 			<!-- Carte : stock critique (quantité ≤ 5) -->
-			<article data-id="p-004" class="flex flex-col gap-3 rounded-xl border p-4">
-				<!-- <div aria-hidden="true"
+			<!-- <article data-id="p-004" class="flex flex-col gap-3 rounded-xl border p-4"> -->
+			<!-- <div aria-hidden="true"
 					class="flex h-[72px] items-center justify-center rounded-lg bg-orange-100 text-3xl font-bold text-[#8A3B04]">
 					B
 				</div> -->
 
-				<div class="flex items-center justify-between gap-2">
+			<!-- <div class="flex items-center justify-between gap-2">
 					<h2 class="text-lg font-bold">Basilic</h2>
 					<span
 						class="rounded-full border border-[#B45309] bg-orange-100 px-2.5 py-0.5 text-xs font-semibold text-[#8A3B04]">
 						Stock critique
 					</span>
-				</div>
+				</div> -->
 
-				<p class="text-sm text-[#4A5B4E]">Aromatique</p>
+			<!-- <p class="text-sm text-[#4A5B4E]">Aromatique</p>
 
 				<div class="flex items-center justify-between gap-2 text-sm">
 					<span><b>4</b> unités</span>
@@ -253,7 +254,7 @@
 						Supprimer
 					</button>
 				</div>
-			</article>
+			</article> -->
 
 		</section>
 	</main>

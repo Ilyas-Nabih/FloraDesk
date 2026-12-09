@@ -21,16 +21,17 @@
 		</div>
 		<label for="city" class="sr-only">Ville de la pépinière</label>
 		<select id="city" class="h-11 w-full rounded-lg border border-slate-500 bg-white px-3 text-base md:w-56">
-			<option selected>Tanger</option>
-			<option>Rabat</option>
-			<option>Youssoufia</option>
-			<option>Nador</option>
-			<option>Safi</option>
-			<option>Casablanca</option>
-			<option>Agadir</option>
-			<option>Marrakech</option>
-			<option>Meknès</option>
-			<option>Berkane</option>
+			<option value="">selectioner la ville</option>
+			<option value="Tangier">Tangier</option>
+			<option value="Rabat">Rabat</option>
+			<option selected value="Youssoufia">Youssoufia</option>
+			<option value="Nador">Nador</option>
+			<option value="Safi">Safi</option>
+			<option value="Casablanca">Casablanca</option>
+			<option value="Agadir">Agadir</option>
+			<option value="Marrakech">Marrakech</option>
+			<option value="Meknès">Meknès</option>
+			<option value="Berkane">Berkane</option>
 		</select>
 	</header>
 
@@ -40,9 +41,9 @@
 		<div
 			class="max-w-md rounded-2xl bg-[#244E2B] p-6 text-white font-sans shadow-sm md:max-w-none lg:col-span-2 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:flex lg:flex-col lg:justify-center">
 
-			<p id="ville-localisee" class="text-sm font-normal text-[#C2D8C6]">Pépinière · …</p>
-			<div id="temperature" class="my-3 text-5xl font-bold tracking-tight text-white">-- °C</div>
-			<p id="meteo-details" class="text-sm font-normal text-[#C2D8C6]">Chargement…</p>
+			<p id="ville-localisee" class="text-sm font-normal text-[#C2D8C6]">Pépinière ·  <b id="Ville"></b></p>
+			<div id="temperature" class="my-3 text-2xl font-bold tracking-tight text-white lg:text-5xl">-- °C</div>
+			<p id="meteo-details" class="text-sm font-normal text-[#C2D8C6]"></p>
 			<p id="conseil-arrosage" class="mt-2 text-sm font-semibold text-white"></p>
 
 		</div>
@@ -94,9 +95,11 @@
 						<label for="category" class="mb-1 block font-semibold">Catégorie *</label>
 						<select id="category" name="category"
 							class="h-11 w-full rounded-lg border border-slate-500 bg-white px-3 text-base ">
-							<option selected>Ornementale</option>
-							<option>Aromatique</option>
-							<option>Fruitière</option>
+							<option value="Plante ornementale" selected>Plante ornementale</option>
+							<option value="Aromatique">Aromatique</option>
+							<option value="Fruitière">Arbre fruitière</option>
+							<option value="Plante d'intérieur">Plante d'intérieur</option>
+							<option value="Succulente">Succulente</option>
 						</select>
 					</div>
 

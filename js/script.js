@@ -251,8 +251,81 @@ function ajouterPlante(event) {
     afficherCarte();            
     alert("La plante a été ajoutée avec succès !");
   }
-  formulaire.reset();
+
+  appliquerTout();          
+  KPI(plants);
+  filtrerParCategorie(plants);
 }
+
+
+function supprimerPlante(id) {
+  plants = plants.filter((p) => p.id !== id);
+  appliquerTout();          
+  KPI(plants);
+}
+
+function rechercherPlante() {
+  const rechercheInput = document.getElementById("search")
+  rechercheInput.addEventListener("input", appliquerTout);   
+}
+
+function filtrerParCategorie(plantes) {
+  const filtreInput = document.getElementById("category-filter");
+
+  plantes.forEach((plante) => {
+    const option = document.createElement("option");
+    option.textContent = `${plante.category}`;
+    option.value = `${plante.category}`;
+
+    let bool = true;
+    document.querySelectorAll("#category-filter option").forEach((elem) => {
+      if (plante.category === elem.value) {
+        bool = false;
+      }
+    });
+
+    if (bool) {
+      filtreInput.appendChild(option);
+    }
+  });
+
+  filtreInput.addEventListener("change", appliquerTout);     
+}
+
+
+
+
+function trierPlantes(list, critere) {
+  const copie = [...list];
+  switch (critere) {
+    case "name-asc":      return copie.sort((a, b) => a.name.localeCompare(b.name, "fr"));
+    case "name-desc":     return copie.sort((a, b) => b.name.localeCompare(a.name, "fr"));
+    case "price-asc":     return copie.sort((a, b) => a.price - b.price);
+    case "price-desc":    return copie.sort((a, b) => b.price - a.price);
+    case "quantity-asc":  return copie.sort((a, b) => a.quantity - b.quantity);
+    case "quantity-desc": return copie.sort((a, b) => b.quantity - a.quantity);
+    default:              return copie;
+  }
+}
+
+
+function appliquerTout() {
+  const recherche = document.getElementById("search").value.trim().toLowerCase();
+  const categorie = document.getElementById("category-filter").value;
+  const critere = document.getElementById("sort").value;
+
+  let resultat = plants.filter((plant) =>
+    plant.name.toLowerCase().includes(recherche) &&
+    (categorie === "" || plant.category === categorie)
+  );
+
+  resultat = trierPlantes(resultat, critere);
+  afficherCarte(resultat);
+}
+
+
+document.getElementById("sort").addEventListener("change", appliquerTout);
+
 
 
 function modifierPlante(id) {
@@ -317,7 +390,7 @@ async function fetchPlants() {
 
     const data = await response.json();
     plants = data.plants;
-    afficherCarte(plants)
+    appliquerTout()
     rechercherPlante(plants)
     KPI(plants)
     filtrerParCategorie(plants)
@@ -329,22 +402,22 @@ async function fetchPlants() {
 
 fetchPlants();
 
-async function fetchMeteo(city){
+// async function fetchMeteo(city){
 
 
-const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`)
+// const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`)
 
 
-const data = await response.json()
+// const data = await response.json()
 
-const resulta = data.results
-console.log(resulta);
+// const resulta = data.results
+// console.log(resulta);
 
 
 
- console.log(resulta[0].name);
+//  console.log(resulta[0].name);
  
 
   
-}
-fetchMeteo("Marrakesh")
+// }
+// fetchMeteo("Marrakesh")

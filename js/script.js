@@ -1,8 +1,9 @@
 let plants = [];
-const formulaire = document.getElementById("plant-form");
+const formulaire = document.getElementById("plant-form")
 let idmodification = null;
 
-function KPI(list) {
+
+function KPI(list){
   let reference = 0;
   let prixTotal = 0;
   let quantiteTotal = 0;
@@ -189,8 +190,6 @@ function validationDesChamps(event) {
   return valid;
 }
 
-formulaire.addEventListener("input", validationDesChamps);
-
 function reinitialiserFormulaire() {
   idmodification = null;
   formulaire.reset();
@@ -203,9 +202,14 @@ function reinitialiserFormulaire() {
   document.getElementById("name-hint").classList.remove("hidden");
   document.getElementById("name-label").textContent = "Nom *";
 
+
   document.getElementById("form-title").textContent = "Ajouter une plante";
   document.getElementById("sous-tit").classList.remove("hidden");
   document.getElementById("cancel-btn").classList.add("hidden");
+  document.getElementById("name-error").classList.add("hidden");
+  document.getElementById("quantity-error").classList.add("hidden");
+  document.getElementById("price-error").classList.add("hidden");
+  document.getElementById("image-error").classList.add("hidden");
   document.getElementById("sub-btn").textContent = "Ajouter";
 }
 
@@ -222,8 +226,8 @@ function ajouterPlante(event) {
   const quantite = document.getElementById("quantity");
   const image = document.getElementById("image");
 
-  if (!validationDesChamps()) return;
-
+  if (!validationDesChamps(nom, prix, quantite, image)) return;
+  
   if (idmodification) {
     const plant = plants.find((item) => item.id === idmodification);
     if (plant) {
@@ -232,6 +236,7 @@ function ajouterPlante(event) {
       plant.quantity = Number(quantite.value.trim());
     }
     reinitialiserFormulaire();
+    afficherCarte();            
     alert("La plante a été modifiée avec succès !");
   } else {
     const nouvPlante = {
@@ -243,65 +248,12 @@ function ajouterPlante(event) {
       image: `${image.value.trim()}`,
     };
     plants.push(nouvPlante);
-    formulaire.reset();
+    afficherCarte();            
     alert("La plante a été ajoutée avec succès !");
   }
-
-  afficherCarte(plants);
-  KPI(plants);
-  filtrerParCategorie(plants);
+  formulaire.reset();
 }
 
-
-function supprimerPlante(id) {
-  plants = plants.filter((p) => p.id !== id);
-  afficherCarte(plants);
-  KPI(plants);
-}
-
-function rechercherPlante() {
-  const rechercheInput = document.getElementById("search")
-  rechercheInput.addEventListener("input", (event) => {
-    const input = event.target.value.trim().toLowerCase();
-    const planteChercher = plants.filter((plant) => plant.name.toLowerCase().includes(input));
-    afficherCarte(planteChercher)
-  })
-}
-
-function filtrerParCategorie(plantes) {
-  const filtreInput = document.getElementById("category-filter");
-
-  plantes.forEach((plante) => {
-    const option = document.createElement("option");
-    option.textContent = `${plante.category}`;
-    option.value = `${plante.category}`;
-
-    let bool = true;
-    document.querySelectorAll("#category-filter option").forEach((elem) => {
-      if (plante.category === elem.value) {
-        bool = false;
-      }
-    });
-
-    if (bool) {
-      filtreInput.appendChild(option);
-    }
-  });
-
-  filtreInput.addEventListener("change", (event) => {
-    const optionSelection = event.target.value;
-    if (optionSelection === "") {
-      afficherCarte(plants);
-      return;
-    }
-
-    const plantesFiltrer = plants.filter((plant) =>
-      plant.category.includes(optionSelection)
-    );
-
-    afficherCarte(plantesFiltrer);
-  });
-}
 
 function modifierPlante(id) {
   const nomErreur = document.getElementById("name-error");
@@ -324,7 +276,7 @@ function modifierPlante(id) {
   const ajoutBtn = document.getElementById("sub-btn");
   const annulerBtn = document.getElementById("cancel-btn");
   const ajoutTitre = document.getElementById("form-title");
-  const sousTit = document.getElementById("sous-tit");
+  const sousTit = document.getElementById("sous-tit"); 
   const imgLabel = document.getElementById("img-label");
   const imgHint = document.getElementById("image-hint");
   const nameHint = document.getElementById("name-hint");
@@ -341,7 +293,7 @@ function modifierPlante(id) {
   nameHint.classList.add("hidden");
   nameLabel.textContent = "Nom";
 
-  // Changer les textes du formulaire
+  
   ajoutTitre.textContent = "Modification";
   sousTit.classList.add("hidden");
   annulerBtn.classList.remove("hidden");
@@ -353,6 +305,8 @@ function modifierPlante(id) {
   prix.value = plant.price;
   quantite.value = plant.quantity;
 }
+
+
 
 async function fetchPlants() {
   try {

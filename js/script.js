@@ -9,15 +9,15 @@ function KPI(list){
   let quantiteTotal = 0;
   let stockCritique = 0;
   const p = document.getElementById("ref-article")
-  reference = list.filter((plant) => (plant.quantity !== 0) )
+  reference = list.filter((plant) => (plant.quantity !== 0))
   p.textContent = reference.length + " Référence"
 
   const p2 = document.getElementById("quant-article")
-  
+
   quantiteTotal = list.reduce((sum, plant) => sum + plant.quantity, 0);
   console.log(quantiteTotal)
   p2.textContent = quantiteTotal + " Unité"
-  
+
   const p3 = document.getElementById("prix-tot-article");
   prixTotal = list.reduce((sum, plant) => sum + plant.quantity * plant.price, 0);
   p3.textContent = prixTotal.toFixed(2).replace(".", ",") + " DH"
@@ -28,14 +28,15 @@ function KPI(list){
 }
 
 
-function afficherCarte() {
+
+function afficherCarte(list) {
   const conteneur = document.getElementById("conteneur")
   conteneur.innerHTML = ""
 
-  plants.forEach((plant)=>{
-    
+  list.forEach((plant) => {
+
     const article = document.createElement("article")
-    article.classList.add("flex", "flex-col", "gap-3", "rounded-xl", "border", "border-[#DDE3D6]", "bg-white", "p-4")
+    article.classList.add("flex", "flex-col", "gap-3", "rounded-xl", "border", "border-[#DDE3D6]", "bg-white", "p-4", "hover:border", "hover:border-green-600")
     conteneur.appendChild(article)
 
     const img = document.createElement("img")
@@ -53,9 +54,9 @@ function afficherCarte() {
     div1.appendChild(h2)
 
     const span1 = document.createElement("span")
-    span1.classList.add("shrink-0", "rounded-full", "bg-[#E3F1E6]","border","border-[#9fcfa9]", "px-2.5", "py-0.5", "text-xs", "font-semibold", "text-[#1F5A31]", "mt-1")
+    span1.classList.add("shrink-0", "rounded-full", "bg-[#E3F1E6]", "border", "border-[#9fcfa9]", "px-2.5", "py-0.5", "text-xs", "font-semibold", "text-[#1F5A31]", "mt-1")
     span1.textContent = "En stock"
-    
+
     if (plant.quantity <= 5) {
       span1.className = "rounded-full border border-[#B45309] bg-red-100 px-2.5 py-0.5 text-xs font-semibold text-[#8A3B04] shrink-0 mt-1"
       span1.textContent = "Stock critique"
@@ -66,7 +67,7 @@ function afficherCarte() {
     p.textContent = plant.category
     p.classList.add("text-sm", "text-[#4A5B4E]")
     article.appendChild(p)
-    
+
     const div2 = document.createElement("div")
     div2.classList.add("flex", "items-center", "justify-between", "gap-2", "text-sm")
     article.appendChild(div2)
@@ -109,64 +110,81 @@ function afficherCarte() {
 
     div3.appendChild(supprimerBtn)
   })
-  KPI(plants)
+
 }
 
 formulaire.addEventListener("submit", ajouterPlante);
 
-function validationDesChamps (nom, prix, quantite, image){
+function validationDesChamps(event) {
   let valid = true;
+  const champ = event ? event.target : null;
+
   const validName = /^[\p{L}' ]{2,50}$/u;
   const validQuantity = /^\d+$/;
   const validPrice = /^\d+([.,]\d{1,2})?$/;
   const validURL = /^$|^https?:\/\/\S+\.\S+$/i;
+
+  const nom = document.getElementById("name");
+  const quantite = document.getElementById("quantity");
+  const prix = document.getElementById("price");
+  const image = document.getElementById("image");
+
   const nomErreur = document.getElementById("name-error");
   const quantiteErreur = document.getElementById("quantity-error");
   const prixErreur = document.getElementById("price-error");
   const imageErreur = document.getElementById("image-error");
 
-  if (validName.test(nom.value.trim())) {
-    nom.setAttribute("aria-invalid", "false");
-    nomErreur.textContent = "";
-    nomErreur.classList.add("hidden");
-  } else {
-    nom.setAttribute("aria-invalid", "true");
-    nomErreur.textContent = "Le nom doit contenir entre 2 et 50 caractères.";
-    nomErreur.classList.remove("hidden");
-    valid = false;
+  if (!champ || champ === nom) {
+    if (validName.test(nom.value.trim())) {
+      nom.setAttribute("aria-invalid", "false");
+      nomErreur.textContent = "";
+      nomErreur.classList.add("hidden");
+    } else {
+      nom.setAttribute("aria-invalid", "true");
+      nomErreur.textContent = "Le nom doit contenir entre 2 et 50 caractères.";
+      nomErreur.classList.remove("hidden");
+      valid = false;
+    }
   }
 
-  if (validQuantity.test(quantite.value.trim())) {
-    quantite.setAttribute("aria-invalid", "false");
-    quantiteErreur.textContent = "";
-    quantiteErreur.classList.add("hidden");
-  } else {
-    quantite.setAttribute("aria-invalid", "true");
-    quantiteErreur.textContent = "Entrez un nombre entier, 0 ou plus.";
-    quantiteErreur.classList.remove("hidden");
-    valid = false;
+  if (!champ || champ === quantite) {
+    if (validQuantity.test(quantite.value.trim())) {
+      quantite.setAttribute("aria-invalid", "false");
+      quantiteErreur.textContent = "";
+      quantiteErreur.classList.add("hidden");
+    } else {
+      quantite.setAttribute("aria-invalid", "true");
+      quantiteErreur.textContent = "Entrez un nombre entier, 0 ou plus.";
+      quantiteErreur.classList.remove("hidden");
+      valid = false;
+    }
   }
 
-  if (validPrice.test(Number(prix.value.trim().replace(",", "."))) && Number(prix.value.trim().replace(",", ".")) > 0) {
-    prix.setAttribute("aria-invalid", "false");
-    prixErreur.textContent = "";
-    prixErreur.classList.add("hidden",);
-  } else {
-    prix.setAttribute("aria-invalid", "true");
-    prixErreur.textContent = "Prix invalide, ex. 12,90.";
-    prixErreur.classList.remove("hidden");
-    valid = false;
+  if (!champ || champ === prix) {
+    const valeurPrix = prix.value.trim().replace(",", ".");
+    if (validPrice.test(valeurPrix) && Number(valeurPrix) > 0) {
+      prix.setAttribute("aria-invalid", "false");
+      prixErreur.textContent = "";
+      prixErreur.classList.add("hidden");
+    } else {
+      prix.setAttribute("aria-invalid", "true");
+      prixErreur.textContent = "Prix invalide, ex. 12,90.";
+      prixErreur.classList.remove("hidden");
+      valid = false;
+    }
   }
 
-  if (validURL.test(image.value.trim())) {
-    image.setAttribute("aria-invalid", "false");
-    imageErreur.textContent = "";
-    imageErreur.classList.add("hidden");
-  } else {
-    image.setAttribute("aria-invalid", "true");
-    imageErreur.textContent = "Entrez un lien commençant par http:// ou https://";
-    imageErreur.classList.remove("hidden");
-    valid = false;
+  if (!champ || champ === image) {
+    if (validURL.test(image.value.trim())) {
+      image.setAttribute("aria-invalid", "false");
+      imageErreur.textContent = "";
+      imageErreur.classList.add("hidden");
+    } else {
+      image.setAttribute("aria-invalid", "true");
+      imageErreur.textContent = "Entrez un lien commençant par http:// ou https://";
+      imageErreur.classList.remove("hidden");
+      valid = false;
+    }
   }
 
   return valid;
@@ -233,7 +251,76 @@ function ajouterPlante(event) {
     afficherCarte();            
     alert("La plante a été ajoutée avec succès !");
   }
-  formulaire.reset();
+
+  appliquerTout();          
+  KPI(plants);
+  filtrerParCategorie(plants);
+}
+
+
+function supprimerPlante(id) {
+  plants = plants.filter((p) => p.id !== id);
+  appliquerTout();          
+  KPI(plants);
+}
+
+function rechercherPlante() {
+  const rechercheInput = document.getElementById("search")
+  rechercheInput.addEventListener("input", appliquerTout);   
+}
+
+function filtrerParCategorie(plantes) {
+  const filtreInput = document.getElementById("category-filter");
+
+  plantes.forEach((plante) => {
+    const option = document.createElement("option");
+    option.textContent = `${plante.category}`;
+    option.value = `${plante.category}`;
+
+    let bool = true;
+    document.querySelectorAll("#category-filter option").forEach((elem) => {
+      if (plante.category === elem.value) {
+        bool = false;
+      }
+    });
+
+    if (bool) {
+      filtreInput.appendChild(option);
+    }
+  });
+
+  filtreInput.addEventListener("change", appliquerTout);     
+}
+
+
+
+
+function trierPlantes(list, critere) {
+  const copie = [...list];
+  switch (critere) {
+    case "name-asc":      return copie.sort((a, b) => a.name.localeCompare(b.name, "fr"));
+    case "name-desc":     return copie.sort((a, b) => b.name.localeCompare(a.name, "fr"));
+    case "price-asc":     return copie.sort((a, b) => a.price - b.price);
+    case "price-desc":    return copie.sort((a, b) => b.price - a.price);
+    case "quantity-asc":  return copie.sort((a, b) => a.quantity - b.quantity);
+    case "quantity-desc": return copie.sort((a, b) => b.quantity - a.quantity);
+    default:              return copie;
+  }
+}
+
+
+function appliquerTout() {
+  const recherche = document.getElementById("search").value.trim().toLowerCase();
+  const categorie = document.getElementById("category-filter").value;
+  const critere = document.getElementById("sort").value;
+
+  let resultat = plants.filter((plant) =>
+    plant.name.toLowerCase().includes(recherche) &&
+    (categorie === "" || plant.category === categorie)
+  );
+
+  resultat = trierPlantes(resultat, critere);
+  afficherCarte(resultat);
 }
 
 
@@ -306,7 +393,10 @@ async function fetchPlants() {
 
     const data = await response.json();
     plants = data.plants;
-    afficherCarte()
+    appliquerTout()
+    rechercherPlante(plants)
+    KPI(plants)
+    filtrerParCategorie(plants)
     console.log(plants);
   } catch (error) {
     console.error("Failed to fetch plants:", error);
@@ -314,3 +404,23 @@ async function fetchPlants() {
 }
 
 fetchPlants();
+
+// async function fetchMeteo(city){
+
+
+// const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`)
+
+
+// const data = await response.json()
+
+// const resulta = data.results
+// console.log(resulta);
+
+
+
+//  console.log(resulta[0].name);
+ 
+
+  
+// }
+// fetchMeteo("Marrakesh")

@@ -2,21 +2,21 @@ let plants = [];
 const formulaire = document.getElementById("plant-form");
 let idmodification = null;
 
-function KPI(list){
+function KPI(list) {
   let reference = 0;
   let prixTotal = 0;
   let quantiteTotal = 0;
   let stockCritique = 0;
   const p = document.getElementById("ref-article")
-  reference = list.filter((plant) => (plant.quantity !== 0) )
+  reference = list.filter((plant) => (plant.quantity !== 0))
   p.textContent = reference.length + " Référence"
 
   const p2 = document.getElementById("quant-article")
-  
+
   quantiteTotal = list.reduce((sum, plant) => sum + plant.quantity, 0);
   console.log(quantiteTotal)
   p2.textContent = quantiteTotal + " Unité"
-  
+
   const p3 = document.getElementById("prix-tot-article");
   prixTotal = list.reduce((sum, plant) => sum + plant.quantity * plant.price, 0);
   p3.textContent = prixTotal.toFixed(2).replace(".", ",") + " DH"
@@ -32,10 +32,10 @@ function afficherCarte(list) {
   const conteneur = document.getElementById("conteneur")
   conteneur.innerHTML = ""
 
-  list.forEach((plant)=>{
-    
+  list.forEach((plant) => {
+
     const article = document.createElement("article")
-    article.classList.add("flex", "flex-col", "gap-3", "rounded-xl", "border", "border-[#DDE3D6]", "bg-white", "p-4","hover:border", "hover:border-green-600")
+    article.classList.add("flex", "flex-col", "gap-3", "rounded-xl", "border", "border-[#DDE3D6]", "bg-white", "p-4", "hover:border", "hover:border-green-600")
     conteneur.appendChild(article)
 
     const img = document.createElement("img")
@@ -53,9 +53,9 @@ function afficherCarte(list) {
     div1.appendChild(h2)
 
     const span1 = document.createElement("span")
-    span1.classList.add("shrink-0", "rounded-full", "bg-[#E3F1E6]","border","border-[#9fcfa9]", "px-2.5", "py-0.5", "text-xs", "font-semibold", "text-[#1F5A31]", "mt-1")
+    span1.classList.add("shrink-0", "rounded-full", "bg-[#E3F1E6]", "border", "border-[#9fcfa9]", "px-2.5", "py-0.5", "text-xs", "font-semibold", "text-[#1F5A31]", "mt-1")
     span1.textContent = "En stock"
-    
+
     if (plant.quantity <= 5) {
       span1.className = "rounded-full border border-[#B45309] bg-red-100 px-2.5 py-0.5 text-xs font-semibold text-[#8A3B04] shrink-0 mt-1"
       span1.textContent = "Stock critique"
@@ -66,7 +66,7 @@ function afficherCarte(list) {
     p.textContent = plant.category
     p.classList.add("text-sm", "text-[#4A5B4E]")
     article.appendChild(p)
-    
+
     const div2 = document.createElement("div")
     div2.classList.add("flex", "items-center", "justify-between", "gap-2", "text-sm")
     article.appendChild(div2)
@@ -86,13 +86,13 @@ function afficherCarte(list) {
     div2.appendChild(span3)
 
     const div3 = document.createElement("div")
-    div3.className = "flex items-center justify-between border-t border-[#DDE3D6] pt-1"
+    div3.className = "mt-auto flex items-center justify-between border-t border-[#DDE3D6] pt-1"
     article.appendChild(div3)
-    
+
     const modifierBtn = document.createElement("button")
     modifierBtn.className = "h-11 px-2 text-sm font-semibold text-[#03a85b] border border-[#2F6B3F] rounded-full px-8 hover:bg-[#03a85b] hover:text-white hover:border-[#03a85b] mt-2"
     modifierBtn.textContent = "Modifier"
-    modifierBtn.addEventListener("click",(e) => {
+    modifierBtn.addEventListener("click", (e) => {
       e.preventDefault();
       modifierPlante(plant.id)
     })
@@ -101,70 +101,118 @@ function afficherCarte(list) {
     const supprimerBtn = document.createElement("button")
     supprimerBtn.className = "h-11 px-2 text-sm font-semibold text-[#9B1C1C] border border-[#9B1C1C] rounded-full px-6 hover:bg-[#9B1C1C] hover:text-white mt-2"
     supprimerBtn.textContent = "Supprimer"
+    supprimerBtn.addEventListener("click", () => {
+      if (confirm(`voulez-vous vraiment supprimer ${plant.name}`)) {
+        supprimerPlante(plant.id)
+      }
+    })
+
     div3.appendChild(supprimerBtn)
   })
-  
+
 }
 
 formulaire.addEventListener("submit", ajouterPlante);
 
-function validationDesChamps (nom, prix, quantite, image){
+function validationDesChamps(event) {
   let valid = true;
+  const champ = event ? event.target : null;
+
   const validName = /^[\p{L}' ]{2,50}$/u;
   const validQuantity = /^\d+$/;
   const validPrice = /^\d+([.,]\d{1,2})?$/;
   const validURL = /^$|^https?:\/\/\S+\.\S+$/i;
+
+  const nom = document.getElementById("name");
+  const quantite = document.getElementById("quantity");
+  const prix = document.getElementById("price");
+  const image = document.getElementById("image");
+
   const nomErreur = document.getElementById("name-error");
   const quantiteErreur = document.getElementById("quantity-error");
   const prixErreur = document.getElementById("price-error");
   const imageErreur = document.getElementById("image-error");
 
-  if (validName.test(nom.value.trim())) {
-    nom.setAttribute("aria-invalid", "false");
-    nomErreur.textContent = "";
-    nomErreur.classList.add("hidden");
-  } else {
-    nom.setAttribute("aria-invalid", "true");
-    nomErreur.textContent = "Le nom doit contenir entre 2 et 50 caractères.";
-    nomErreur.classList.remove("hidden");
-    valid = false;
+  if (!champ || champ === nom) {
+    if (validName.test(nom.value.trim())) {
+      nom.setAttribute("aria-invalid", "false");
+      nomErreur.textContent = "";
+      nomErreur.classList.add("hidden");
+    } else {
+      nom.setAttribute("aria-invalid", "true");
+      nomErreur.textContent = "Le nom doit contenir entre 2 et 50 caractères.";
+      nomErreur.classList.remove("hidden");
+      valid = false;
+    }
   }
 
-  if (validQuantity.test(quantite.value.trim())) {
-    quantite.setAttribute("aria-invalid", "false");
-    quantiteErreur.textContent = "";
-    quantiteErreur.classList.add("hidden");
-  } else {
-    quantite.setAttribute("aria-invalid", "true");
-    quantiteErreur.textContent = "Entrez un nombre entier, 0 ou plus.";
-    quantiteErreur.classList.remove("hidden");
-    valid = false;
+  if (!champ || champ === quantite) {
+    if (validQuantity.test(quantite.value.trim())) {
+      quantite.setAttribute("aria-invalid", "false");
+      quantiteErreur.textContent = "";
+      quantiteErreur.classList.add("hidden");
+    } else {
+      quantite.setAttribute("aria-invalid", "true");
+      quantiteErreur.textContent = "Entrez un nombre entier, 0 ou plus.";
+      quantiteErreur.classList.remove("hidden");
+      valid = false;
+    }
   }
 
-  if (validPrice.test(Number(prix.value.trim().replace(",", "."))) && Number(prix.value.trim().replace(",", ".")) > 0) {
-    prix.setAttribute("aria-invalid", "false");
-    prixErreur.textContent = "";
-    prixErreur.classList.add("hidden",);
-  } else {
-    prix.setAttribute("aria-invalid", "true");
-    prixErreur.textContent = "Prix invalide, ex. 12,90.";
-    prixErreur.classList.remove("hidden");
-    valid = false;
+  if (!champ || champ === prix) {
+    const valeurPrix = prix.value.trim().replace(",", ".");
+    if (validPrice.test(valeurPrix) && Number(valeurPrix) > 0) {
+      prix.setAttribute("aria-invalid", "false");
+      prixErreur.textContent = "";
+      prixErreur.classList.add("hidden");
+    } else {
+      prix.setAttribute("aria-invalid", "true");
+      prixErreur.textContent = "Prix invalide, ex. 12,90.";
+      prixErreur.classList.remove("hidden");
+      valid = false;
+    }
   }
 
-  if (validURL.test(image.value.trim())) {
-    image.setAttribute("aria-invalid", "false");
-    imageErreur.textContent = "";
-    imageErreur.classList.add("hidden");
-  } else {
-    image.setAttribute("aria-invalid", "true");
-    imageErreur.textContent = "Entrez un lien commençant par http:// ou https://";
-    imageErreur.classList.remove("hidden");
-    valid = false;
+  if (!champ || champ === image) {
+    if (validURL.test(image.value.trim())) {
+      image.setAttribute("aria-invalid", "false");
+      imageErreur.textContent = "";
+      imageErreur.classList.add("hidden");
+    } else {
+      image.setAttribute("aria-invalid", "true");
+      imageErreur.textContent = "Entrez un lien commençant par http:// ou https://";
+      imageErreur.classList.remove("hidden");
+      valid = false;
+    }
   }
 
   return valid;
 }
+
+formulaire.addEventListener("input", validationDesChamps);
+
+function reinitialiserFormulaire() {
+  idmodification = null;
+  formulaire.reset();
+
+  document.getElementById("name").disabled = false;
+  document.getElementById("image").disabled = false;
+  document.getElementById("image").classList.remove("hidden");
+  document.getElementById("img-label").classList.remove("hidden");
+  document.getElementById("image-hint").classList.remove("hidden");
+  document.getElementById("name-hint").classList.remove("hidden");
+  document.getElementById("name-label").textContent = "Nom *";
+
+  document.getElementById("form-title").textContent = "Ajouter une plante";
+  document.getElementById("sous-tit").classList.remove("hidden");
+  document.getElementById("cancel-btn").classList.add("hidden");
+  document.getElementById("sub-btn").textContent = "Ajouter";
+}
+
+document.getElementById("cancel-btn").addEventListener("click", (e) => {
+  e.preventDefault();
+  reinitialiserFormulaire();
+});
 
 function ajouterPlante(event) {
   event.preventDefault();
@@ -174,81 +222,137 @@ function ajouterPlante(event) {
   const quantite = document.getElementById("quantity");
   const image = document.getElementById("image");
 
-  if (!validationDesChamps(nom, prix, quantite, image)) return;
-  
-  const nouvPlante = {
-    "id": "plt-" + (plants.length + 1),
-    "name": nom.value.trim(),
-    "category": genre.value,
-    "quantity": Number(quantite.value.trim()),
-    "price": Number(prix.value.trim().replace(",", ".")),
-    "image": `${image.value.trim()}`,
-  };
-  plants.push(nouvPlante);
-  console.log(nouvPlante)
+  if (!validationDesChamps()) return;
+
+  if (idmodification) {
+    const plant = plants.find((item) => item.id === idmodification);
+    if (plant) {
+      plant.category = genre.value;
+      plant.price = Number(prix.value.trim().replace(",", "."));
+      plant.quantity = Number(quantite.value.trim());
+    }
+    reinitialiserFormulaire();
+    alert("La plante a été modifiée avec succès !");
+  } else {
+    const nouvPlante = {
+      id: "plt-" + Date.now(),
+      name: nom.value.trim(),
+      category: genre.value,
+      quantity: Number(quantite.value.trim()),
+      price: Number(prix.value.trim().replace(",", ".")),
+      image: `${image.value.trim()}`,
+    };
+    plants.push(nouvPlante);
+    formulaire.reset();
+    alert("La plante a été ajoutée avec succès !");
+  }
+
   afficherCarte(plants);
-  formulaire.reset();
+  KPI(plants);
+  filtrerParCategorie(plants);
 }
 
-function supprimerPlante() {
-  
+
+function supprimerPlante(id) {
+  plants = plants.filter((p) => p.id !== id);
+  afficherCarte(plants);
+  KPI(plants);
 }
 
-function rechercherPlante (){
+function rechercherPlante() {
   const rechercheInput = document.getElementById("search")
-  rechercheInput.addEventListener("input", (event) =>{
+  rechercheInput.addEventListener("input", (event) => {
     const input = event.target.value.trim().toLowerCase();
-    const planteChercher = plants.filter((plant)=> plant.name.toLowerCase().includes(input));
+    const planteChercher = plants.filter((plant) => plant.name.toLowerCase().includes(input));
     afficherCarte(planteChercher)
   })
 }
 
-// function modifierPlante (id) {
-//   const plant = plants.find(item => item.id === id)
-//   const nom = document.getElementById("name");
-//   const genre = document.getElementById("category");
-//   const prix = document.getElementById("price");
-//   const quantite = document.getElementById("quantity");
-//   const image = document.getElementById("image");
-//   const ajoutBtn = document.getElementById("sub-btn")
-//   const annulerBtn = document.getElementById("cancel-btn")
-//   const ajoutTitre = document.getElementById("form-title")
-//   const sousTit = document.getElementById("sous-tit")
-//   const imgLabel = document.getElementById("img-label")
-//   const imgHint = document.getElementById("image-hint")
-//   const nameHint = document.getElementById("name-hint")
-//   const nameLabel = document.getElementById("name-label")
+function filtrerParCategorie(plantes) {
+  const filtreInput = document.getElementById("category-filter");
 
-//   idmodification = plant.id
-  
-//   nom.disabled = true;
-//   image.disabled = true;
-//   image.classList.add("hidden")
-//   imgLabel.classList.add("hidden")
-//   imgHint.classList.add("hidden")
-//   nameHint.classList.add("hidden")
-//   nameLabel.textContent = "Nom"
+  plantes.forEach((plante) => {
+    const option = document.createElement("option");
+    option.textContent = `${plante.category}`;
+    option.value = `${plante.category}`;
 
-//   ajoutTitre.textContent = "Modification"
-//   sousTit.classList.add("hidden")  
-  
-//   nom.value = plant.name
-//   genre.value = plant.category
-//   prix.value = plant.price
-//   quantite.value = plant.quantity
-  
+    let bool = true;
+    document.querySelectorAll("#category-filter option").forEach((elem) => {
+      if (plante.category === elem.value) {
+        bool = false;
+      }
+    });
 
-//   annulerBtn.classList.remove("hidden")
-//   ajoutBtn.textContent = "Enregistrer"
+    if (bool) {
+      filtreInput.appendChild(option);
+    }
+  });
+
+  filtreInput.addEventListener("change", (event) => {
+    const optionSelection = event.target.value;
+    if (optionSelection === "") {
+      afficherCarte(plants);
+      return;
+    }
+
+    const plantesFiltrer = plants.filter((plant) =>
+      plant.category.includes(optionSelection)
+    );
+
+    afficherCarte(plantesFiltrer);
+  });
+}
+
+function modifierPlante(id) {
+  const nomErreur = document.getElementById("name-error");
+  const quantiteErreur = document.getElementById("quantity-error");
+  const prixErreur = document.getElementById("price-error");
+  const imageErreur = document.getElementById("image-error");
+  nomErreur.classList.add("hidden");
+  quantiteErreur.classList.add("hidden");
+  prixErreur.classList.add("hidden");
+  imageErreur.classList.add("hidden");
+  formulaire.reset();
+  const plant = plants.find((item) => item.id === id);
+  if (!plant) return;
+
+  const nom = document.getElementById("name");
+  const genre = document.getElementById("category");
+  const prix = document.getElementById("price");
+  const quantite = document.getElementById("quantity");
+  const image = document.getElementById("image");
+  const ajoutBtn = document.getElementById("sub-btn");
+  const annulerBtn = document.getElementById("cancel-btn");
+  const ajoutTitre = document.getElementById("form-title");
+  const sousTit = document.getElementById("sous-tit");
+  const imgLabel = document.getElementById("img-label");
+  const imgHint = document.getElementById("image-hint");
+  const nameHint = document.getElementById("name-hint");
+  const nameLabel = document.getElementById("name-label");
+
+  idmodification = plant.id;
 
 
+  nom.disabled = true;
+  image.disabled = true;
+  image.classList.add("hidden");
+  imgLabel.classList.add("hidden");
+  imgHint.classList.add("hidden");
+  nameHint.classList.add("hidden");
+  nameLabel.textContent = "Nom";
 
-//   if (idmodification) {
-//     // plant.category = 
-//   }
+  // Changer les textes du formulaire
+  ajoutTitre.textContent = "Modification";
+  sousTit.classList.add("hidden");
+  annulerBtn.classList.remove("hidden");
+  ajoutBtn.textContent = "Enregistrer";
 
 
-// } 
+  nom.value = plant.name;
+  genre.value = plant.category;
+  prix.value = plant.price;
+  quantite.value = plant.quantity;
+}
 
 async function fetchPlants() {
   try {
@@ -262,6 +366,7 @@ async function fetchPlants() {
     afficherCarte(plants)
     rechercherPlante(plants)
     KPI(plants)
+    filtrerParCategorie(plants)
     console.log(plants);
   } catch (error) {
     console.error("Failed to fetch plants:", error);
@@ -269,3 +374,23 @@ async function fetchPlants() {
 }
 
 fetchPlants();
+
+async function fetchMeteo(city){
+
+
+const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`)
+
+
+const data = await response.json()
+
+const resulta = data.results
+console.log(resulta);
+
+
+
+ console.log(resulta[0].name);
+ 
+
+  
+}
+fetchMeteo("Marrakesh")

@@ -8,7 +8,7 @@ Projet réalisé dans le cadre de la formation **YouCode — Simplon** (Brief «
 
 ## 🔗 Liens
 
-- **🌐 Application déployée** : [Voir la démo en ligne]([https://VOTRE-LIEN-ICI](https://ilyas-nabih.github.io/FloraDesk/))
+- **🌐 Application déployée** : [Voir la démo en ligne]([https://ilyas-nabih.github.io/FloraDesk/])
 - **Tableau de suivi (Jira)** : [Board FloraDesk (FLOR)](https://ilyasnabih17-1792770728778.atlassian.net/jira/software/projects/FLOR/boards/37?filter=assignee%20%3D%20empty&groupBy=none)
 - **Dépôt** : https://github.com/Ilyas-Nabih/FloraDesk
 

@@ -324,8 +324,11 @@ function appliquerTout() {
 }
 
 
-document.getElementById("sort").addEventListener("change", appliquerTout);
-
+function supprimerPlante(id) {
+  plants = plants.filter((p) => p.id !== id);
+  afficherCarte(plants);
+  KPI(plants);
+}
 
 
 function modifierPlante(id) {

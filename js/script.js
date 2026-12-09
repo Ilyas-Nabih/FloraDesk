@@ -1,7 +1,6 @@
 let plants = [];
-const formulaire = document.getElementById("plant-form")
-
-
+const formulaire = document.getElementById("plant-form");
+let idmodification = null;
 
 function KPI(list){
   let reference = 0;
@@ -28,14 +27,15 @@ function KPI(list){
 }
 
 
-function afficherCarte() {
+
+function afficherCarte(list) {
   const conteneur = document.getElementById("conteneur")
   conteneur.innerHTML = ""
 
-  plants.forEach((plant)=>{
+  list.forEach((plant)=>{
     
     const article = document.createElement("article")
-    article.classList.add("flex", "flex-col", "gap-3", "rounded-xl", "border", "border-[#DDE3D6]", "bg-white", "p-4")
+    article.classList.add("flex", "flex-col", "gap-3", "rounded-xl", "border", "border-[#DDE3D6]", "bg-white", "p-4","hover:border", "hover:border-green-600")
     conteneur.appendChild(article)
 
     const img = document.createElement("img")
@@ -84,8 +84,26 @@ function afficherCarte() {
     b2.textContent = `  ${totalPrix.toFixed(2).replace(".", ",")} DH`
     span3.append(b2)
     div2.appendChild(span3)
+
+    const div3 = document.createElement("div")
+    div3.className = "flex items-center justify-between border-t border-[#DDE3D6] pt-1"
+    article.appendChild(div3)
+    
+    const modifierBtn = document.createElement("button")
+    modifierBtn.className = "h-11 px-2 text-sm font-semibold text-[#03a85b] border border-[#2F6B3F] rounded-full px-8 hover:bg-[#03a85b] hover:text-white hover:border-[#03a85b] mt-2"
+    modifierBtn.textContent = "Modifier"
+    modifierBtn.addEventListener("click",(e) => {
+      e.preventDefault();
+      modifierPlante(plant.id)
+    })
+    div3.appendChild(modifierBtn)
+
+    const supprimerBtn = document.createElement("button")
+    supprimerBtn.className = "h-11 px-2 text-sm font-semibold text-[#9B1C1C] border border-[#9B1C1C] rounded-full px-6 hover:bg-[#9B1C1C] hover:text-white mt-2"
+    supprimerBtn.textContent = "Supprimer"
+    div3.appendChild(supprimerBtn)
   })
-  KPI(plants)
+  
 }
 
 formulaire.addEventListener("submit", ajouterPlante);
@@ -172,6 +190,66 @@ function ajouterPlante(event) {
   formulaire.reset();
 }
 
+function supprimerPlante() {
+  
+}
+
+function rechercherPlante (){
+  const rechercheInput = document.getElementById("search")
+  rechercheInput.addEventListener("input", (event) =>{
+    const input = event.target.value.trim().toLowerCase();
+    const planteChercher = plants.filter((plant)=> plant.name.toLowerCase().includes(input));
+    afficherCarte(planteChercher)
+  })
+}
+
+// function modifierPlante (id) {
+//   const plant = plants.find(item => item.id === id)
+//   const nom = document.getElementById("name");
+//   const genre = document.getElementById("category");
+//   const prix = document.getElementById("price");
+//   const quantite = document.getElementById("quantity");
+//   const image = document.getElementById("image");
+//   const ajoutBtn = document.getElementById("sub-btn")
+//   const annulerBtn = document.getElementById("cancel-btn")
+//   const ajoutTitre = document.getElementById("form-title")
+//   const sousTit = document.getElementById("sous-tit")
+//   const imgLabel = document.getElementById("img-label")
+//   const imgHint = document.getElementById("image-hint")
+//   const nameHint = document.getElementById("name-hint")
+//   const nameLabel = document.getElementById("name-label")
+
+//   idmodification = plant.id
+  
+//   nom.disabled = true;
+//   image.disabled = true;
+//   image.classList.add("hidden")
+//   imgLabel.classList.add("hidden")
+//   imgHint.classList.add("hidden")
+//   nameHint.classList.add("hidden")
+//   nameLabel.textContent = "Nom"
+
+//   ajoutTitre.textContent = "Modification"
+//   sousTit.classList.add("hidden")  
+  
+//   nom.value = plant.name
+//   genre.value = plant.category
+//   prix.value = plant.price
+//   quantite.value = plant.quantity
+  
+
+//   annulerBtn.classList.remove("hidden")
+//   ajoutBtn.textContent = "Enregistrer"
+
+
+
+//   if (idmodification) {
+//     // plant.category = 
+//   }
+
+
+// } 
+
 async function fetchPlants() {
   try {
     const response = await fetch("js/plants.json");
@@ -181,7 +259,9 @@ async function fetchPlants() {
 
     const data = await response.json();
     plants = data.plants;
-    afficherCarte()
+    afficherCarte(plants)
+    rechercherPlante(plants)
+    KPI(plants)
     console.log(plants);
   } catch (error) {
     console.error("Failed to fetch plants:", error);
